@@ -28,17 +28,15 @@
       margin: 0;
       padding: 20px 12px 44px;
       font-family: Georgia, "Times New Roman", serif;
-      background:
-        radial-gradient(circle at top, #36312a 0%, var(--mesa) 70%);
+      background: radial-gradient(circle at top, #36312a 0%, var(--mesa) 70%);
       color: var(--tinta);
       line-height: 1.42;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Hoja principal tipo carta de restaurante */
     .carta {
       position: relative;
-      max-width: 820px;
+      max-width: 860px;
       margin: 0 auto;
       background: var(--papel);
       border-radius: 6px;
@@ -50,16 +48,15 @@
       position: relative;
       border: 1px solid var(--borde-fino);
       border-radius: 4px;
-      padding: 24px 20px 28px;
+      padding: 24px 22px 28px;
       overflow: hidden;
     }
 
-    /* Encabezado de la carta */
     .encabezado {
       position: relative;
       text-align: center;
       padding-bottom: 16px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
       border-bottom: 1px solid var(--borde-fino);
     }
 
@@ -107,9 +104,8 @@
       color: var(--tinta-suave);
     }
 
-    /* Secciones de la carta */
     .seccion {
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .seccion:last-of-type {
@@ -120,18 +116,18 @@
       margin: 0 0 14px;
       text-align: center;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--acento);
     }
 
-    /* Dos columnas estilo menú impreso */
+    /* Dos columnas tipo carta de restaurante */
     .columnas {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 28px;
+      column-gap: 32px;
       row-gap: 14px;
       align-items: start;
     }
@@ -168,7 +164,7 @@
       margin-top: 3px;
       margin-right: 6px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -183,7 +179,6 @@
       line-height: 1.35;
     }
 
-    /* Divisor dibujado en canvas entre secciones */
     .divisor-canvas {
       display: block;
       width: 100%;
@@ -233,6 +228,78 @@
     </div>
   </main>
 
+  <script id="menu-data" type="application/json">
+    {
+      "negocio": "Café del Centro",
+      "subtitulo": "Carta de bebidas · ToqueFácil",
+      "categorias": [
+        {
+          "nombre": "Bebidas Calientes",
+          "items": [
+            {
+              "nombre": "Tinto campesino",
+              "descripcion": "Café filtrado en casa, taza 7 oz",
+              "precio": "$3.500",
+              "etiqueta": "Clásico"
+            },
+            {
+              "nombre": "Espresso doble",
+              "descripcion": "Extracción intensa con crema dorada",
+              "precio": "$5.500"
+            },
+            {
+              "nombre": "Capuchino clásico",
+              "descripcion": "Espresso doble con leche vaporizada",
+              "precio": "$7.500",
+              "etiqueta": "Favorito"
+            },
+            {
+              "nombre": "Latte vainilla",
+              "descripcion": "Leche cremosa con toque suave de vainilla",
+              "precio": "$8.200"
+            },
+            {
+              "nombre": "Chocolate de la casa",
+              "descripcion": "Cacao artesanal disuelto en leche caliente",
+              "precio": "$7.800"
+            },
+            {
+              "nombre": "Aromática de hierbas",
+              "descripcion": "Infusión fresca de hierbabuena y cidrón",
+              "precio": "$4.000"
+            }
+          ]
+        },
+        {
+          "nombre": "Bebidas Frías",
+          "items": [
+            {
+              "nombre": "Café frío de la casa",
+              "descripcion": "Espresso concentrado sobre hielo y leche",
+              "precio": "$8.500",
+              "etiqueta": "Nuevo"
+            },
+            {
+              "nombre": "Cold brew cítrico",
+              "descripcion": "Infusión en frío con nota de naranja",
+              "precio": "$9.000"
+            },
+            {
+              "nombre": "Limonada de hierbabuena",
+              "descripcion": "Jugo de limón recién exprimido y hielo",
+              "precio": "$7.000"
+            },
+            {
+              "nombre": "Milo frío cremoso",
+              "descripcion": "Batido frío con espuma ligera",
+              "precio": "$8.000"
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+
   <script>
     const app = document.getElementById("app");
     let ultimoMenu = null;
@@ -246,7 +313,6 @@
         .replace(/'/g, "&#39;");
     }
 
-    // Filigrana geométrica superior en canvas
     function dibujarAdornoEncabezado(canvas) {
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
@@ -262,14 +328,13 @@
 
       const cx = w / 2;
       const cy = h / 2;
-      const anchoLinea = Math.min(150, w * 0.26);
+      const anchoLinea = Math.min(160, w * 0.28);
 
       ctx.save();
       ctx.strokeStyle = "rgba(156, 107, 39, 0.55)";
       ctx.fillStyle = "rgba(38, 70, 59, 0.7)";
       ctx.lineWidth = 1;
 
-      // Líneas horizontales a izquierda y derecha del centro
       ctx.beginPath();
       ctx.moveTo(cx - anchoLinea - 18, cy);
       ctx.lineTo(cx - 18, cy);
@@ -277,7 +342,6 @@
       ctx.lineTo(cx + anchoLinea + 18, cy);
       ctx.stroke();
 
-      // Rombo central y dos rombos pequeños laterales
       const dibujarRombo = (x, y, r) => {
         ctx.beginPath();
         ctx.moveTo(x, y - r);
@@ -292,14 +356,12 @@
       dibujarRombo(cx - 13, cy, 3);
       dibujarRombo(cx + 13, cy, 3);
 
-      // Punto central
       ctx.beginPath();
       ctx.arc(cx, cy, 1.8, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
 
-    // Separador clásico de carta en canvas entre secciones
     function dibujarDivisores() {
       const canvases = document.querySelectorAll("canvas.divisor-canvas");
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -317,7 +379,7 @@
 
         const cx = w / 2;
         const cy = h / 2;
-        const largo = Math.min(190, w * 0.34);
+        const largo = Math.min(200, w * 0.34);
 
         ctx.save();
         ctx.strokeStyle = "rgba(156, 107, 39, 0.45)";
@@ -330,7 +392,6 @@
         ctx.lineTo(cx + largo, cy);
         ctx.stroke();
 
-        // Pequeña flor/estrella de 4 puntas en canvas
         const r = 4 + (idx % 2);
         ctx.beginPath();
         ctx.moveTo(cx, cy - r);
@@ -423,16 +484,14 @@
       refrescarCanvas();
     }
 
-    fetch("./menu.json?t=" + Date.now())
-      .then((res) => {
-        if (!res.ok) throw new Error("No se pudo leer menu.json");
-        return res.json();
-      })
-      .then((data) => renderizarCarta(data))
-      .catch(() => {
-        document.getElementById("estado").textContent =
-          "No se pudo cargar la carta en este momento.";
-      });
+    try {
+      const rawJson = document.getElementById("menu-data").textContent;
+      const menuData = JSON.parse(rawJson);
+      renderizarCarta(menuData);
+    } catch {
+      document.getElementById("estado").textContent =
+        "No se pudo cargar la carta en este momento.";
+    }
   </script>
 </body>
 </html>
