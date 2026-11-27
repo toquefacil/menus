@@ -84,4 +84,144 @@
 
     .categoria-titulo {
       margin: 0 0 12px;
-      padding-bottom: 
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--borde);
+      font-size: 1.1rem;
+      color: var(--acento);
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed #ece6da;
+    }
+
+    .item:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .item-nombre {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .item-desc {
+      font-size: 0.88rem;
+      color: var(--suave);
+      margin-top: 2px;
+    }
+
+    .item-precio {
+      font-weight: 700;
+      font-size: 0.98rem;
+      white-space: nowrap;
+      color: var(--texto);
+    }
+
+    .pie {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--suave);
+      margin-top: 18px;
+    }
+
+    .estado {
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      color: var(--suave);
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor" id="app">
+    <div class="estado" id="estado">Cargando menú...</div>
+  </div>
+
+  <script>
+    const app = document.getElementById("app");
+
+    function escaparTexto(valor) {
+      return String(valor ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderizarMenu(data) {
+      const negocio = escaparTexto(data.negocio || "Menú");
+      const subtitulo = escaparTexto(data.subtitulo || "");
+      const aviso = data.aviso ? `<div class="aviso">${escaparTexto(data.aviso)}</div>` : "";
+      const categorias = Array.isArray(data.categorias) ? data.categorias : [];
+
+      document.title = `${negocio} · ToqueFácil`;
+
+      const htmlCategorias = categorias
+        .map((cat) => {
+          const nombreCat = escaparTexto(cat.nombre || "Sección");
+          const items = Array.isArray(cat.items) ? cat.items : [];
+
+          const htmlItems = items
+            .map((item) => {
+              const nombreItem = escaparTexto(item.nombre || "");
+              const descItem = item.descripcion
+                ? `<div class="item-desc">${escaparTexto(item.descripcion)}</div>`
+                : "";
+              const precioItem = item.precio
+                ? `<div class="item-precio">${escaparTexto(item.precio)}</div>`
+                : "";
+
+              return `
+                <div class="item">
+                  <div>
+                    <div class="item-nombre">${nombreItem}</div>
+                    ${descItem}
+                  </div>
+                  ${precioItem}
+                </div>
+              `;
+            })
+            .join("");
+
+          return `
+            <section class="categoria">
+              <h2 class="categoria-titulo">${nombreCat}</h2>
+              ${htmlItems}
+            </section>
+          `;
+        })
+        .join("");
+
+      app.innerHTML = `
+        <header class="cabecera">
+          <span class="marca">ToqueFácil</span>
+          <h1>${negocio}</h1>
+          ${subtitulo ? `<p class="subtitulo">${subtitulo}</p>` : ""}
+          ${aviso}
+        </header>
+        ${htmlCategorias || '<div class="estado">No hay productos registrados todavía.</div>'}
+        <footer class="pie">Menú digital · ToqueFácil</footer>
+      `;
+    }
+
+    fetch("./menu.json?t=" + Date.now())
+      .then((res) => {
+        if (!res.ok) throw new Error("No se pudo leer menu.json");
+        return res.json();
+      })
+      .then((data) => renderizarMenu(data))
+      .catch(() => {
+        document.getElementById("estado").textContent =
+          "No se pudo cargar el menú en este momento.";
+      });
+  </script>
+</body>
+</html>
