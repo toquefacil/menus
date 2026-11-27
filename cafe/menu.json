@@ -1,0 +1,37 @@
+{
+  "negocio": "Café del Centro",
+  "subtitulo": "Carta del día · ToqueFácil",
+  "aviso": "Precios en COP · Pregunta por opciones sin azúcar",
+  "categorias": [
+    {
+      "nombre": "Bebidas Calientes",
+      "items": [
+        {
+          "nombre": "Tinto campesino",
+          "descripcion": "Café filtrado en casa, taza 7 oz",
+          "precio": "$3.500"
+        },
+        {
+          "nombre": "Capuchino clásico",
+          "descripcion": "Espresso doble con leche vaporizada",
+          "precio": "$7.500"
+        }
+      ]
+    },
+    {
+      "nombre": "Panadería y Acompañantes",
+      "items": [
+        {
+          "nombre": "Almojábana recién horneada",
+          "descripcion": "Suave y tibia, ideal para acompañar",
+          "precio": "$4.000"
+        },
+        {
+          "nombre": "Croissant de mantequilla",
+          "descripcion": "Hojaldrado y dorado",
+          "precio": "$6.500"
+        }
+      ]
+    }
+  ]
+}
