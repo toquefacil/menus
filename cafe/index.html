@@ -110,4 +110,335 @@
       border: 1px solid var(--border);
       border-left: 4px solid var(--gold);
       font-size: 0.87rem;
-      
+      color: var(--ink);
+    }
+
+    /* Tarjetas de categoría */
+    .categoria {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .categoria-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .categoria-titulo {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 750;
+      letter-spacing: -0.01em;
+      color: var(--accent);
+    }
+
+    .categoria-conteo {
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Filas de productos */
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 6px;
+      border-radius: 10px;
+      border-bottom: 1px dashed #ebe4d7;
+      transition: background-color 0.18s ease;
+    }
+
+    .item:last-child {
+      border-bottom: none;
+      padding-bottom: 6px;
+    }
+
+    .item:active {
+      background-color: var(--surface-soft);
+    }
+
+    .item-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-nombre {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .item-etiqueta {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 7px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      background: rgba(180, 123, 43, 0.12);
+      border-radius: 999px;
+      vertical-align: middle;
+    }
+
+    .item-desc {
+      margin-top: 3px;
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    .item-precio {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Separador canvas entre secciones */
+    .divisor-canvas {
+      display: block;
+      width: 100%;
+      height: 18px;
+      margin: -4px 0 12px;
+    }
+
+    .estado {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 18px;
+      text-align: center;
+      color: var(--muted);
+      box-shadow: var(--shadow);
+    }
+
+    .pie {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 22px;
+    }
+
+    @media (hover: hover) {
+      .item:hover {
+        background-color: var(--surface-soft);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="app">
+    <div class="estado" id="estado">Cargando menú...</div>
+  </div>
+
+  <script>
+    const app = document.getElementById("app");
+
+    function escaparTexto(valor) {
+      return String(valor ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Dibuja un patrón decorativo sutil en el canvas de la cabecera
+    function dibujarCanvasHero(canvas, semillaTexto) {
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const width = Math.max(1, Math.floor(rect.width));
+      const height = Math.max(1, Math.floor(rect.height));
+
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+
+      // Semilla numérica simple a partir del nombre del negocio para variar sutilmente el diseño
+      let seed = 0;
+      for (let i = 0; i < semillaTexto.length; i++) {
+        seed = (seed * 31 + semillaTexto.charCodeAt(i)) % 100000;
+      }
+
+      const cx = width * 0.86;
+      const cy = height * 0.24;
+      const baseRadio = Math.min(width, height) * 0.26;
+
+      ctx.save();
+      for (let i = 3; i >= 1; i--) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, baseRadio * (i * 0.42), 0, Math.PI * 2);
+        ctx.strokeStyle = i % 2 === 0
+          ? "rgba(31, 78, 70, 0.08)"
+          : "rgba(180, 123, 43, 0.10)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+
+      // Pequeña constelación de puntos decorativos
+      const puntos = 6;
+      for (let i = 0; i < puntos; i++) {
+        const angulo = (seed % 360) * (Math.PI / 180) + (i * Math.PI * 2) / puntos;
+        const radio = baseRadio * (0.55 + ((i + seed) % 3) * 0.18);
+        const px = cx + Math.cos(angulo) * radio;
+        const py = cy + Math.sin(angulo) * radio;
+
+        ctx.beginPath();
+        ctx.arc(px, py, i % 2 === 0 ? 3 : 2, 0, Math.PI * 2);
+        ctx.fillStyle = i % 2 === 0
+          ? "rgba(31, 78, 70, 0.16)"
+          : "rgba(180, 123, 43, 0.20)";
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Dibuja una onda/línea artesanal corta entre categorías
+    function dibujarDivisoresCanvas() {
+      const canvases = document.querySelectorAll("canvas.divisor-canvas");
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvases.forEach((canvas, idx) => {
+        const ctx = canvas.getContext("2d");
+        const rect = canvas.getBoundingClientRect();
+        const width = Math.max(1, Math.floor(rect.width));
+        const height = Math.max(1, Math.floor(rect.height));
+
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, width, height);
+
+        const midY = height / 2;
+        const segmento = Math.min(120, width * 0.28);
+        const inicioX = (width - segmento) / 2;
+
+        ctx.beginPath();
+        for (let x = 0; x <= segmento; x += 4) {
+          const progreso = x / segmento;
+          const envolvente = Math.sin(progreso * Math.PI);
+          const onda = Math.sin(progreso * Math.PI * 3 + idx) * 2.5 * envolvente;
+          const px = inicioX + x;
+          const py = midY + onda;
+          if (x === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = "rgba(31, 78, 70, 0.22)";
+        ctx.lineWidth = 1.5;
+        ctx.lineCap = "round";
+        ctx.stroke();
+      });
+    }
+
+    function renderizarMenu(data) {
+      const negocio = escaparTexto(data.negocio || "Menú");
+      const subtitulo = escaparTexto(data.subtitulo || "");
+      const aviso = data.aviso ? `<div class="aviso">${escaparTexto(data.aviso)}</div>` : "";
+      const categorias = Array.isArray(data.categorias) ? data.categorias : [];
+
+      document.title = `${negocio} · ToqueFácil`;
+
+      const htmlCategorias = categorias
+        .map((cat, index) => {
+          const nombreCat = escaparTexto(cat.nombre || "Sección");
+          const items = Array.isArray(cat.items) ? cat.items : [];
+          const etiquetaConteo = items.length === 1 ? "1 opción" : `${items.length} opciones`;
+
+          const htmlItems = items
+            .map((item) => {
+              const nombreItem = escaparTexto(item.nombre || "");
+              const etiquetaItem = item.etiqueta
+                ? `<span class="item-etiqueta">${escaparTexto(item.etiqueta)}</span>`
+                : "";
+              const descItem = item.descripcion
+                ? `<div class="item-desc">${escaparTexto(item.descripcion)}</div>`
+                : "";
+              const precioItem = item.precio
+                ? `<div class="item-precio">${escaparTexto(item.precio)}</div>`
+                : "";
+
+              return `
+                <div class="item">
+                  <div class="item-meta">
+                    <div class="item-nombre">${nombreItem}${etiquetaItem}</div>
+                    ${descItem}
+                  </div>
+                  ${precioItem}
+                </div>
+              `;
+            })
+            .join("");
+
+          const divisor = index < categorias.length - 1
+            ? `<canvas class="divisor-canvas" aria-hidden="true"></canvas>`
+            : "";
+
+          return `
+            <section class="categoria">
+              <div class="categoria-header">
+                <h2 class="categoria-titulo">${nombreCat}</h2>
+                <span class="categoria-conteo">${etiquetaConteo}</span>
+              </div>
+              ${htmlItems}
+            </section>
+            ${divisor}
+          `;
+        })
+        .join("");
+
+      app.innerHTML = `
+        <header class="hero">
+          <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+          <div class="hero-content">
+            <span class="badge-marca">ToqueFácil</span>
+            <h1>${negocio}</h1>
+            ${subtitulo ? `<p class="subtitulo">${subtitulo}</p>` : ""}
+            ${aviso}
+          </div>
+        </header>
+        ${htmlCategorias || '<div class="estado">No hay productos registrados todavía.</div>'}
+        <footer class="pie">Carta digital · ToqueFácil</footer>
+      `;
+
+      const ajustarCanvas = () => {
+        dibujarCanvasHero(document.getElementById("heroCanvas"), data.negocio || "");
+        dibujarDivisoresCanvas();
+      };
+
+      ajustarCanvas();
+      window.addEventListener("resize", ajustarCanvas, { passive: true });
+    }
+
+    fetch("./menu.json?t=" + Date.now())
+      .then((res) => {
+        if (!res.ok) throw new Error("No se pudo leer menu.json");
+        return res.json();
+      })
+      .then((data) => renderizarMenu(data))
+      .catch(() => {
+        document.getElementById("estado").textContent =
+          "No se pudo cargar el menú en este momento.";
+      });
+  </script>
+</body>
+</html>
