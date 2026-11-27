@@ -112,4 +112,327 @@
       margin-bottom: 24px;
     }
 
-    
+    .seccion:last-of-type {
+      margin-bottom: 8px;
+    }
+
+    .seccion-titulo {
+      margin: 0 0 14px;
+      text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--acento);
+    }
+
+    /* Dos columnas estilo menú impreso */
+    .columnas {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 28px;
+      row-gap: 14px;
+      align-items: start;
+    }
+
+    .plato {
+      padding-bottom: 10px;
+      border-bottom: 1px dotted #dfd4c2;
+    }
+
+    .plato-linea {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .plato-nombre {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--tinta);
+    }
+
+    .plato-precio {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--tinta);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .plato-etiqueta {
+      display: inline-block;
+      margin-top: 3px;
+      margin-right: 6px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--dorado);
+    }
+
+    .plato-desc {
+      margin-top: 3px;
+      font-size: 0.86rem;
+      font-style: italic;
+      color: var(--tinta-suave);
+      line-height: 1.35;
+    }
+
+    /* Divisor dibujado en canvas entre secciones */
+    .divisor-canvas {
+      display: block;
+      width: 100%;
+      height: 22px;
+      margin: 14px 0 10px;
+    }
+
+    .estado {
+      padding: 28px 16px;
+      text-align: center;
+      font-style: italic;
+      color: var(--tinta-suave);
+    }
+
+    .pie-carta {
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 1px solid var(--borde-fino);
+      text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tinta-suave);
+    }
+
+    @media (max-width: 580px) {
+      .carta {
+        padding: 10px;
+      }
+
+      .carta-marco {
+        padding: 18px 14px 22px;
+      }
+
+      .columnas {
+        grid-template-columns: 1fr;
+        row-gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="carta">
+    <div class="carta-marco" id="app">
+      <div class="estado" id="estado">Preparando la carta...</div>
+    </div>
+  </main>
+
+  <script>
+    const app = document.getElementById("app");
+    let ultimoMenu = null;
+
+    function escaparTexto(valor) {
+      return String(valor ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Filigrana geométrica superior en canvas
+    function dibujarAdornoEncabezado(canvas) {
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.floor(rect.width));
+      const h = Math.max(1, Math.floor(rect.height));
+
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w / 2;
+      const cy = h / 2;
+      const anchoLinea = Math.min(150, w * 0.26);
+
+      ctx.save();
+      ctx.strokeStyle = "rgba(156, 107, 39, 0.55)";
+      ctx.fillStyle = "rgba(38, 70, 59, 0.7)";
+      ctx.lineWidth = 1;
+
+      // Líneas horizontales a izquierda y derecha del centro
+      ctx.beginPath();
+      ctx.moveTo(cx - anchoLinea - 18, cy);
+      ctx.lineTo(cx - 18, cy);
+      ctx.moveTo(cx + 18, cy);
+      ctx.lineTo(cx + anchoLinea + 18, cy);
+      ctx.stroke();
+
+      // Rombo central y dos rombos pequeños laterales
+      const dibujarRombo = (x, y, r) => {
+        ctx.beginPath();
+        ctx.moveTo(x, y - r);
+        ctx.lineTo(x + r, y);
+        ctx.lineTo(x, y + r);
+        ctx.lineTo(x - r, y);
+        ctx.closePath();
+        ctx.stroke();
+      };
+
+      dibujarRombo(cx, cy, 6);
+      dibujarRombo(cx - 13, cy, 3);
+      dibujarRombo(cx + 13, cy, 3);
+
+      // Punto central
+      ctx.beginPath();
+      ctx.arc(cx, cy, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Separador clásico de carta en canvas entre secciones
+    function dibujarDivisores() {
+      const canvases = document.querySelectorAll("canvas.divisor-canvas");
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvases.forEach((canvas, idx) => {
+        const ctx = canvas.getContext("2d");
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(1, Math.floor(rect.width));
+        const h = Math.max(1, Math.floor(rect.height));
+
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w / 2;
+        const cy = h / 2;
+        const largo = Math.min(190, w * 0.34);
+
+        ctx.save();
+        ctx.strokeStyle = "rgba(156, 107, 39, 0.45)";
+        ctx.lineWidth = 1;
+
+        ctx.beginPath();
+        ctx.moveTo(cx - largo, cy);
+        ctx.lineTo(cx - 10, cy);
+        ctx.moveTo(cx + 10, cy);
+        ctx.lineTo(cx + largo, cy);
+        ctx.stroke();
+
+        // Pequeña flor/estrella de 4 puntas en canvas
+        const r = 4 + (idx % 2);
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - r);
+        ctx.quadraticCurveTo(cx, cy, cx + r, cy);
+        ctx.quadraticCurveTo(cx, cy, cx, cy + r);
+        ctx.quadraticCurveTo(cx, cy, cx - r, cy);
+        ctx.quadraticCurveTo(cx, cy, cx, cy - r);
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
+
+    function refrescarCanvas() {
+      if (!ultimoMenu) return;
+      dibujarAdornoEncabezado(document.getElementById("adornoCabecera"));
+      dibujarDivisores();
+    }
+
+    window.addEventListener("resize", refrescarCanvas, { passive: true });
+
+    function renderizarCarta(data) {
+      ultimoMenu = data;
+
+      const negocio = escaparTexto(data.negocio || "Carta");
+      const subtitulo = escaparTexto(data.subtitulo || "");
+      const aviso = data.aviso ? `<div class="aviso">${escaparTexto(data.aviso)}</div>` : "";
+      const categorias = Array.isArray(data.categorias) ? data.categorias : [];
+
+      document.title = `${negocio} · ToqueFácil`;
+
+      const seccionesHtml = categorias
+        .map((cat, index) => {
+          const tituloCat = escaparTexto(cat.nombre || "Sección");
+          const items = Array.isArray(cat.items) ? cat.items : [];
+
+          const platosHtml = items
+            .map((item) => {
+              const nombre = escaparTexto(item.nombre || "");
+              const precio = item.precio
+                ? `<span class="plato-precio">${escaparTexto(item.precio)}</span>`
+                : "";
+              const desc = item.descripcion
+                ? `<div class="plato-desc">${escaparTexto(item.descripcion)}</div>`
+                : "";
+              const etiqueta = item.etiqueta
+                ? `<span class="plato-etiqueta">${escaparTexto(item.etiqueta)}</span>`
+                : "";
+
+              return `
+                <article class="plato">
+                  <div class="plato-linea">
+                    <span class="plato-nombre">${nombre}</span>
+                    ${precio}
+                  </div>
+                  ${desc}
+                  ${etiqueta}
+                </article>
+              `;
+            })
+            .join("");
+
+          const divisor = index < categorias.length - 1
+            ? `<canvas class="divisor-canvas" aria-hidden="true"></canvas>`
+            : "";
+
+          return `
+            <section class="seccion">
+              <h2 class="seccion-titulo">${tituloCat}</h2>
+              <div class="columnas">
+                ${platosHtml}
+              </div>
+            </section>
+            ${divisor}
+          `;
+        })
+        .join("");
+
+      app.innerHTML = `
+        <header class="encabezado">
+          <div class="sello">ToqueFácil</div>
+          <canvas class="canvas-encabezado" id="adornoCabecera" aria-hidden="true"></canvas>
+          <h1>${negocio}</h1>
+          ${subtitulo ? `<p class="subtitulo">${subtitulo}</p>` : ""}
+          ${aviso}
+        </header>
+        ${seccionesHtml || '<div class="estado">No hay platos registrados en esta carta.</div>'}
+        <footer class="pie-carta">Carta digital · ToqueFácil</footer>
+      `;
+
+      refrescarCanvas();
+    }
+
+    fetch("./menu.json?t=" + Date.now())
+      .then((res) => {
+        if (!res.ok) throw new Error("No se pudo leer menu.json");
+        return res.json();
+      })
+      .then((data) => renderizarCarta(data))
+      .catch(() => {
+        document.getElementById("estado").textContent =
+          "No se pudo cargar la carta en este momento.";
+      });
+  </script>
+</body>
+</html>
