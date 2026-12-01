@@ -92,7 +92,7 @@
     .canvas-logo {
       display: block;
       width: 100%;
-      max-width: 245px;
+      max-width: 250px;
       aspect-ratio: 1 / 1;
       height: auto;
       margin: 0 auto 10px;
@@ -421,7 +421,7 @@
       }
 
       .canvas-logo {
-        max-width: 215px;
+        max-width: 220px;
       }
     }
   </style>
@@ -510,12 +510,12 @@
       ctx.restore();
     }
 
-    // Logo vectorial dibujado a mano con rutas geométricas en HTML5 Canvas
-    function dibujarLogoVectorial(canvas) {
+    // Vector completo en HTML5 Canvas del logo de Panadería Cantucci
+    function dibujarVectorLogo(canvas) {
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
       const rect = canvas.getBoundingClientRect();
-      const size = Math.max(180, Math.floor(rect.width || 240));
+      const size = Math.max(180, Math.floor(rect.width || 250));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       canvas.width = size * dpr;
@@ -523,12 +523,12 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, size, size);
 
-      const S = size / 500;
+      const scale = size / 500;
       ctx.save();
       ctx.translate(size / 2, size / 2);
-      ctx.scale(S, S);
+      ctx.scale(scale, scale);
 
-      // Disco base y dobles aros vectoriales
+      // Disco base y anillos vectoriales concéntricos
       ctx.beginPath();
       ctx.arc(0, 0, 236, 0, Math.PI * 2);
       ctx.fillStyle = "#ffffff";
@@ -545,7 +545,7 @@
       ctx.arc(0, 0, 198, 0, Math.PI * 2);
       ctx.stroke();
 
-      function trazoEspiga(x, y, ang, esc = 1) {
+      function vectorEspiga(x, y, ang, esc = 1) {
         ctx.save();
         ctx.translate(x, y);
         ctx.rotate(ang);
@@ -580,7 +580,7 @@
         ctx.restore();
       }
 
-      function trazoPanRedondo(x, y, r, ang = 0) {
+      function vectorPanRedondo(x, y, r, ang = 0) {
         ctx.save();
         ctx.translate(x, y);
         ctx.rotate(ang);
@@ -614,7 +614,7 @@
         ctx.restore();
       }
 
-      function trazoCroissant(x, y, ang = 0, esc = 1) {
+      function vectorCroissant(x, y, ang = 0, esc = 1) {
         ctx.save();
         ctx.translate(x, y);
         ctx.rotate(ang);
@@ -649,7 +649,7 @@
         ctx.restore();
       }
 
-      function trazoTrenza(x, y, ang = 0, esc = 1) {
+      function vectorTrenza(x, y, ang = 0, esc = 1) {
         ctx.save();
         ctx.translate(x, y);
         ctx.rotate(ang);
@@ -674,7 +674,7 @@
         ctx.restore();
       }
 
-      function trazoMoldeTajado(x, y, ang = 0) {
+      function vectorMoldeTajado(x, y, ang = 0) {
         ctx.save();
         ctx.translate(x, y);
         ctx.rotate(ang);
@@ -705,7 +705,7 @@
         ctx.restore();
       }
 
-      function trazoRebanadasApiladas(x, y) {
+      function vectorRebanadasApiladas(x, y) {
         ctx.save();
         ctx.translate(x, y);
         ctx.fillStyle = "#d98634";
@@ -730,29 +730,29 @@
       }
 
       // Espigas y piezas de pan alrededor del aro
-      trazoEspiga(-95, -195, -0.95, 0.78);
-      trazoEspiga(25, -218, 0.9, 0.72);
-      trazoEspiga(-175, -125, -0.55, 0.75);
-      trazoEspiga(-208, -48, -0.25, 0.8);
-      trazoEspiga(198, -55, 0.25, 0.8);
-      trazoEspiga(216, -42, 0.38, 0.75);
-      trazoEspiga(198, 45, 2.75, 0.75);
-      trazoEspiga(218, 56, 2.55, 0.78);
-      trazoEspiga(-190, 115, -2.45, 0.82);
-      trazoEspiga(-168, 122, -2.85, 0.75);
-      trazoEspiga(105, 182, 0.95, 0.82);
+      vectorEspiga(-95, -195, -0.95, 0.78);
+      vectorEspiga(25, -218, 0.9, 0.72);
+      vectorEspiga(-175, -125, -0.55, 0.75);
+      vectorEspiga(-208, -48, -0.25, 0.8);
+      vectorEspiga(198, -55, 0.25, 0.8);
+      vectorEspiga(216, -42, 0.38, 0.75);
+      vectorEspiga(198, 45, 2.75, 0.75);
+      vectorEspiga(218, 56, 2.55, 0.78);
+      vectorEspiga(-190, 115, -2.45, 0.82);
+      vectorEspiga(-168, 122, -2.85, 0.75);
+      vectorEspiga(105, 182, 0.95, 0.82);
 
-      trazoCroissant(-32, -206, -0.06, 1.05);
-      trazoPanRedondo(78, -196, 33, 0.2);
-      trazoPanRedondo(-135, -158, 29, -0.35);
-      trazoPanRedondo(-192, -92, 29, -0.5);
-      trazoMoldeTajado(165, -135, 0.52);
-      trazoRebanadasApiladas(-218, 22);
-      trazoPanRedondo(212, 0, 23, 0.15);
-      trazoPanRedondo(-156, 148, 24, -0.3);
-      trazoTrenza(-68, 198, 0.22, 1.05);
-      trazoCroissant(52, 202, -0.05, 1.02);
-      trazoTrenza(165, 146, -0.78, 1.02);
+      vectorCroissant(-32, -206, -0.06, 1.05);
+      vectorPanRedondo(78, -196, 33, 0.2);
+      vectorPanRedondo(-135, -158, 29, -0.35);
+      vectorPanRedondo(-192, -92, 29, -0.5);
+      vectorMoldeTajado(165, -135, 0.52);
+      vectorRebanadasApiladas(-218, 22);
+      vectorPanRedondo(212, 0, 23, 0.15);
+      vectorPanRedondo(-156, 148, 24, -0.3);
+      vectorTrenza(-68, 198, 0.22, 1.05);
+      vectorCroissant(52, 202, -0.05, 1.02);
+      vectorTrenza(165, 146, -0.78, 1.02);
 
       // Gorro de chef tricolor
       ctx.save();
@@ -793,7 +793,7 @@
       ctx.stroke();
       ctx.restore();
 
-      // Tipografía "PANADERÍA"
+      // Texto "PANADERÍA"
       ctx.fillStyle = "#48261a";
       ctx.textAlign = "center";
       ctx.textBaseline = "alphabetic";
@@ -819,7 +819,7 @@
         ctx.restore();
       });
 
-      // Tipografía principal "CANTUCCI"
+      // Texto principal "CANTUCCI"
       ctx.fillStyle = "#432217";
       ctx.font = "700 96px 'Trebuchet MS', 'Arial Narrow', sans-serif";
       const letrasMain = [
@@ -891,7 +891,7 @@
       ctx.stroke();
       ctx.restore();
 
-      // Subtítulo vectorial "delicias al horno"
+      // Lema inferior "delicias al horno"
       ctx.fillStyle = "#432217";
       ctx.font = "700 38px 'Trebuchet MS', 'Arial Narrow', sans-serif";
       ctx.fillText("delicias al horno", -6, 132);
@@ -960,7 +960,7 @@
     function refrescarCanvas() {
       if (!ultimoMenu) return;
       dibujarEsquinasMarco(document.getElementById("canvasEsquinas"));
-      dibujarLogoVectorial(document.getElementById("logoVectorial"));
+      dibujarVectorLogo(document.getElementById("vectorLogo"));
       dibujarDivisores();
     }
 
@@ -1111,7 +1111,7 @@
       app.innerHTML = `
         <header class="encabezado">
           <div class="sello-marca">Catálogo Mayorista · ToqueFácil</div>
-          <canvas class="canvas-logo" id="logoVectorial" role="img" aria-label="Logo vectorial Panadería Cantucci"></canvas>
+          <canvas class="canvas-logo" id="vectorLogo" role="img" aria-label="Logo vectorial Panadería Cantucci"></canvas>
           <h1>${negocio}</h1>
           ${subtitulo ? `<p class="subtitulo">${subtitulo}</p>` : ""}
           ${metaItems.length ? `<div class="barra-meta">${metaItems.join("")}</div>` : ""}
@@ -1128,21 +1128,17 @@
     }
 
     async function cargarMenu() {
-      const archivosJson = ["./menu.json"];
-      for (const archivo of archivosJson) {
-        try {
-          const respuesta = await fetch(archivo, { cache: "no-store" });
-          if (respuesta.ok) {
-            const menuData = await respuesta.json();
-            renderizarCarta(menuData);
-            return;
-          }
-        } catch (e) {
-          // Intentar siguiente ruta
+      try {
+        const respuesta = await fetch("./menu.json", { cache: "no-store" });
+        if (!respuesta.ok) {
+          throw new Error(`HTTP ${respuesta.status}`);
         }
+        const menuData = await respuesta.json();
+        renderizarCarta(menuData);
+      } catch (error) {
+        document.getElementById("estado").textContent =
+          "No se pudo cargar menu.json. Asegúrate de publicar index.html junto con menu.json en la misma carpeta.";
       }
-      document.getElementById("estado").textContent =
-        "No se pudo cargar menu.json. Asegúrate de publicar index.html junto con menu.json.";
     }
 
     cargarMenu();
