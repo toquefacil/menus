@@ -213,4 +213,745 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: 34px;
-      row-gap
+      row-gap: 12px;
+      align-items: start;
+    }
+
+    .plato {
+      padding: 8px 10px 10px;
+      border-radius: 4px;
+      border-bottom: 1px dotted #d7cbb7;
+    }
+
+    .plato-linea {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .plato-titulo-grupo {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .plato-numero {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--esmeralda);
+      background: var(--esmeralda-claro);
+      border: 1px solid rgba(31, 71, 58, 0.25);
+      padding: 1px 7px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .plato-nombre {
+      font-size: 1.01rem;
+      font-weight: 700;
+      color: var(--tinta);
+    }
+
+    .plato-precio {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.93rem;
+      font-weight: 800;
+      color: var(--tinta);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .plato-detalle-extra {
+      margin-top: 5px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .plato-etiqueta {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.67rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dorado);
+      background: rgba(158, 107, 36, 0.11);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .divisor-canvas {
+      display: block;
+      width: 100%;
+      height: 30px;
+      margin: 14px 0 12px;
+    }
+
+    .bloque-contacto {
+      margin-top: 26px;
+      padding: 20px;
+      border-radius: 6px;
+      background: var(--papel-oscuro);
+      border: 1px solid var(--borde);
+    }
+
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .contacto-titulo {
+      margin: 0 0 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--esmeralda);
+    }
+
+    .contacto-texto {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      color: var(--tinta);
+      line-height: 1.45;
+    }
+
+    .contacto-lista {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.86rem;
+      color: var(--tinta);
+    }
+
+    .contacto-lista li {
+      padding: 3px 0;
+    }
+
+    .contacto-etiqueta {
+      font-weight: 700;
+      color: var(--tinta-suave);
+    }
+
+    .contacto-accion {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: var(--whatsapp);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 8px 20px rgba(30, 94, 67, 0.25);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-whatsapp:hover {
+      background: #174b35;
+      transform: translateY(-1px);
+    }
+
+    .btn-whatsapp:active {
+      transform: translateY(0);
+    }
+
+    .whatsapp-ayuda {
+      text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.76rem;
+      color: var(--tinta-suave);
+    }
+
+    .estado {
+      padding: 32px 16px;
+      text-align: center;
+      font-style: italic;
+      color: var(--tinta-suave);
+    }
+
+    .pie-carta {
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px solid var(--borde);
+      text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.73rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tinta-suave);
+    }
+
+    @media (max-width: 680px) {
+      .contacto-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .carta {
+        padding: 10px;
+      }
+
+      .carta-marco {
+        padding: 18px 14px 24px;
+      }
+
+      .columnas {
+        grid-template-columns: 1fr;
+        row-gap: 10px;
+      }
+
+      .svg-logo {
+        max-width: 240px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="carta">
+    <div class="carta-marco" id="marcoCarta">
+      <canvas class="canvas-esquinas" id="canvasEsquinas" aria-hidden="true"></canvas>
+      <div class="contenido-carta" id="app">
+        <div class="estado" id="estado">Cargando catálogo...</div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const app = document.getElementById("app");
+    let ultimoMenu = null;
+
+    function escaparTexto(valor) {
+      return String(valor ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function sanitizarTelefono(numero) {
+      return String(numero ?? "").replace(/\D+/g, "");
+    }
+
+    function dibujarEsquinasMarco(canvas) {
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.floor(rect.width));
+      const h = Math.max(1, Math.floor(rect.height));
+
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      const pad = 8;
+      const len = Math.min(46, Math.min(w, h) * 0.08);
+
+      const esquinas = [
+        { x: pad, y: pad, sx: 1, sy: 1 },
+        { x: w - pad, y: pad, sx: -1, sy: 1 },
+        { x: pad, y: h - pad, sx: 1, sy: -1 },
+        { x: w - pad, y: h - pad, sx: -1, sy: -1 }
+      ];
+
+      ctx.save();
+      for (const esq of esquinas) {
+        ctx.save();
+        ctx.translate(esq.x, esq.y);
+        ctx.scale(esq.sx, esq.sy);
+
+        ctx.strokeStyle = "rgba(158, 107, 36, 0.55)";
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(0, len);
+        ctx.lineTo(0, 0);
+        ctx.lineTo(len, 0);
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(31, 71, 58, 0.35)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(6, len * 0.72);
+        ctx.lineTo(6, 6);
+        ctx.lineTo(len * 0.72, 6);
+        ctx.stroke();
+
+        ctx.fillStyle = "rgba(158, 107, 36, 0.65)";
+        ctx.beginPath();
+        ctx.moveTo(12, 12);
+        ctx.quadraticCurveTo(22, 10, 26, 20);
+        ctx.quadraticCurveTo(16, 22, 12, 12);
+        ctx.fill();
+
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    function generarLogoSvgString() {
+      const partes = [];
+      const esc = (s) => String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+      partes.push(
+        `<svg class="svg-logo" id="logoVectorCompleto" viewBox="-250 -250 500 500" width="280" height="280" role="img" aria-label="Logo vectorial Panadería Cantucci" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">`
+      );
+
+      // Sin fondo blanco exterior: transparente sobre la carta
+      partes.push(`<circle cx="0" cy="0" r="233" fill="none" stroke="#111111" stroke-width="5" />`);
+      partes.push(`<circle cx="0" cy="0" r="198" fill="none" stroke="#111111" stroke-width="3.5" />`);
+
+      function wheatSvg(x, y, angleDeg, sc = 1) {
+        let s = `<g transform="translate(${x}, ${y}) rotate(${angleDeg}) scale(${sc})" fill="#ffffff" stroke="#111111" stroke-linecap="round" stroke-linejoin="round">`;
+        s += `<line x1="0" y1="26" x2="0" y2="-30" stroke-width="2" />`;
+        const barbas = [
+          { bx: -8, ty: -44 },
+          { bx: -4, ty: -44 },
+          { bx: 0, ty: -50 },
+          { bx: 4, ty: -44 },
+          { bx: 8, ty: -44 }
+        ];
+        barbas.forEach((b) => {
+          s += `<line x1="${b.bx}" y1="-24" x2="${b.bx * 1.4}" y2="${b.ty}" stroke-width="1.5" />`;
+        });
+        for (let i = -18; i <= 10; i += 8) {
+          s += `<ellipse cx="-5.2" cy="${i}" rx="3.4" ry="6.4" transform="rotate(-25.8 -5.2 ${i})" stroke-width="1.8" />`;
+          s += `<ellipse cx="5.2" cy="${i}" rx="3.4" ry="6.4" transform="rotate(25.8 5.2 ${i})" stroke-width="1.8" />`;
+        }
+        s += `<ellipse cx="0" cy="-25" rx="3" ry="6.8" stroke-width="1.8" />`;
+        s += `</g>`;
+        return s;
+      }
+
+      function roundBreadSvg(x, y, r, angleDeg = 0) {
+        const rx1 = (r * 0.46).toFixed(2);
+        const ry1 = (r * 0.13).toFixed(2);
+        const cy1 = (-r * 0.14).toFixed(2);
+        let s = `<g transform="translate(${x}, ${y}) rotate(${angleDeg})" fill="#ffffff" stroke="#111111" stroke-linecap="round" stroke-linejoin="round">`;
+        s += `<circle cx="0" cy="0" r="${r}" stroke-width="2.6" />`;
+        [-20.6, 20.6].forEach((rot) => {
+          s += `<ellipse cx="0" cy="${cy1}" rx="${rx1}" ry="${ry1}" transform="rotate(${rot} 0 ${cy1})" stroke-width="1.8" />`;
+        });
+        s += `</g>`;
+        return s;
+      }
+
+      function croissantSvg(x, y, angleDeg = 0, sc = 1) {
+        const segs = [
+          { cx: -25, cy: 9, rx: 11, ry: 8, rot: -41.25 },
+          { cx: -13, cy: -1, rx: 14, ry: 11, rot: -20.05 },
+          { cx: 0, cy: -4, rx: 16, ry: 13, rot: 0 },
+          { cx: 13, cy: -1, rx: 14, ry: 11, rot: 20.05 },
+          { cx: 25, cy: 9, rx: 11, ry: 8, rot: 41.25 }
+        ];
+        let s = `<g transform="translate(${x}, ${y}) rotate(${angleDeg}) scale(${sc})" fill="#ffffff" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">`;
+        segs.forEach((seg) => {
+          s += `<ellipse cx="${seg.cx}" cy="${seg.cy}" rx="${seg.rx}" ry="${seg.ry}" transform="rotate(${seg.rot} ${seg.cx} ${seg.cy})" />`;
+        });
+        s += `</g>`;
+        return s;
+      }
+
+      function braidBreadSvg(x, y, angleDeg = 0, sc = 1) {
+        let s = `<g transform="translate(${x}, ${y}) rotate(${angleDeg}) scale(${sc})" fill="#ffffff" stroke="#111111" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">`;
+        for (let i = -2; i <= 2; i++) {
+          const cx = i * 13;
+          const cy = i % 2 === 0 ? -3 : 3;
+          const rot = i % 2 === 0 ? 31.5 : -31.5;
+          s += `<ellipse cx="${cx}" cy="${cy}" rx="15" ry="9" transform="rotate(${rot} ${cx} ${cy})" />`;
+        }
+        s += `</g>`;
+        return s;
+      }
+
+      function slicedLoafSvg(x, y, angleDeg = 0) {
+        let s = `<g transform="translate(${x}, ${y}) rotate(${angleDeg})" fill="#ffffff" stroke="#111111" stroke-linecap="round" stroke-linejoin="round">`;
+        s += `<rect x="-34" y="-22" width="46" height="38" rx="12" stroke-width="2.4" />`;
+        for (let i = 0; i < 4; i++) {
+          const ox = -4 + i * 9;
+          const oy = -10 + i * 7;
+          s += `<rect x="${ox}" y="${oy}" width="34" height="26" rx="7" stroke-width="2" />`;
+        }
+        s += `</g>`;
+        return s;
+      }
+
+      function verticalSlicesSvg(x, y) {
+        let s = `<g transform="translate(${x}, ${y})" fill="#ffffff" stroke="#111111" stroke-linecap="round" stroke-linejoin="round">`;
+        s += `<ellipse cx="0" cy="-28" rx="22" ry="13" stroke-width="2.4" />`;
+        for (let i = 0; i < 6; i++) {
+          const yy = -16 + i * 9;
+          s += `<rect x="-20" y="${yy}" width="40" height="8" rx="4" stroke-width="2" />`;
+        }
+        s += `</g>`;
+        return s;
+      }
+
+      const radToDeg = (r) => (r * 180) / Math.PI;
+
+      partes.push(wheatSvg(-95, -195, radToDeg(-0.95), 0.78));
+      partes.push(wheatSvg(25, -218, radToDeg(0.9), 0.72));
+      partes.push(wheatSvg(-175, -125, radToDeg(-0.55), 0.75));
+      partes.push(wheatSvg(-208, -48, radToDeg(-0.25), 0.8));
+      partes.push(wheatSvg(198, -55, radToDeg(0.25), 0.8));
+      partes.push(wheatSvg(216, -42, radToDeg(0.38), 0.75));
+      partes.push(wheatSvg(198, 45, radToDeg(2.75), 0.75));
+      partes.push(wheatSvg(218, 56, radToDeg(2.55), 0.78));
+      partes.push(wheatSvg(-190, 115, radToDeg(-2.45), 0.82));
+      partes.push(wheatSvg(-168, 122, radToDeg(-2.85), 0.75));
+      partes.push(wheatSvg(105, 182, radToDeg(0.95), 0.82));
+
+      partes.push(croissantSvg(-32, -206, radToDeg(-0.06), 1.05));
+      partes.push(roundBreadSvg(78, -196, 33, radToDeg(0.2)));
+      partes.push(roundBreadSvg(-135, -158, 29, radToDeg(-0.35)));
+      partes.push(roundBreadSvg(-192, -92, 29, radToDeg(-0.5)));
+      partes.push(slicedLoafSvg(165, -135, radToDeg(0.52)));
+      partes.push(verticalSlicesSvg(-218, 22));
+      partes.push(roundBreadSvg(212, 0, 23, radToDeg(0.15)));
+      partes.push(roundBreadSvg(-156, 148, 24, radToDeg(-0.3)));
+      partes.push(braidBreadSvg(-68, 198, radToDeg(0.22), 1.05));
+      partes.push(croissantSvg(52, 202, radToDeg(-0.05), 1.02));
+      partes.push(braidBreadSvg(165, 146, radToDeg(-0.78), 1.02));
+
+      // Gorro de chef en blanco y negro
+      partes.push(
+        `<g transform="translate(102, -74) rotate(${radToDeg(-0.08)})" fill="#ffffff" stroke="#111111" stroke-linecap="round" stroke-linejoin="round">` +
+        `<path d="M -34 24 L -36 4 C -58 4 -60 -26 -34 -28 C -24 -44 6 -48 24 -38 C 50 -38 56 -8 36 6 L 34 24 Z" stroke-width="2.8" />` +
+        `<path d="M -35 8 Q 0 2 35 8 M -34 15 Q 0 9 34 15" fill="none" stroke-width="2" />` +
+        `</g>`
+      );
+
+      const letrasTop = [
+        { ch: "P", x: -130, flip: false },
+        { ch: "A", x: -103, flip: false },
+        { ch: "N", x: -73, flip: true },
+        { ch: "A", x: -43, flip: false },
+        { ch: "D", x: -13, flip: false },
+        { ch: "E", x: 14, flip: false },
+        { ch: "R", x: 40, flip: false },
+        { ch: "Í", x: 60, flip: false },
+        { ch: "A", x: 80, flip: false }
+      ];
+
+      letrasTop.forEach((l) => {
+        const sx = l.flip ? -1 : 1;
+        partes.push(
+          `<text x="0" y="0" transform="translate(${l.x}, -40) scale(${sx}, 1)" fill="#111111" text-anchor="middle" dominant-baseline="alphabetic" font-family="'Trebuchet MS', 'Arial Narrow', sans-serif" font-size="46" font-weight="700">${esc(l.ch)}</text>`
+        );
+      });
+
+      const letrasMain = [
+        { ch: "C", x: -168, flip: false },
+        { ch: "A", x: -116, flip: false },
+        { ch: "N", x: -60, flip: true },
+        { ch: "T", x: -8, flip: false },
+        { ch: "U", x: 42, flip: false },
+        { ch: "C", x: 96, flip: false },
+        { ch: "C", x: 144, flip: false }
+      ];
+
+      letrasMain.forEach((l) => {
+        const sx = (l.flip ? -0.84 : 0.84).toFixed(2);
+        partes.push(
+          `<text x="0" y="0" transform="translate(${l.x}, 58) scale(${sx}, 1.18)" fill="#111111" text-anchor="middle" dominant-baseline="alphabetic" font-family="'Trebuchet MS', 'Arial Narrow', sans-serif" font-size="96" font-weight="700">${esc(l.ch)}</text>`
+        );
+      });
+
+      partes.push(`<rect x="168" y="-4" width="12" height="62" rx="3" fill="#111111" />`);
+
+      let espigaDer = `<g transform="translate(174, -34)" fill="#111111" stroke="#111111" stroke-linecap="round" stroke-linejoin="round">`;
+      for (let k = -16; k <= 12; k += 9) {
+        espigaDer += `<ellipse cx="-4.5" cy="${k}" rx="3.2" ry="6" transform="rotate(-25.8 -4.5 ${k})" stroke="none" />`;
+        espigaDer += `<ellipse cx="4.5" cy="${k}" rx="3.2" ry="6" transform="rotate(25.8 4.5 ${k})" stroke="none" />`;
+      }
+      espigaDer += `<ellipse cx="0" cy="-24" rx="2.8" ry="6.5" stroke="none" />`;
+      espigaDer += `<path d="M -6 -24 L -6 -46 M 0 -30 L 0 -52 M 6 -24 L 6 -46" fill="none" stroke-width="1.4" />`;
+      espigaDer += `</g>`;
+      partes.push(espigaDer);
+
+      // Franja central limpia en blanco y negro
+      partes.push(
+        `<g>` +
+        `<rect x="-212" y="70" width="424" height="22" rx="11" fill="#ffffff" stroke="#111111" stroke-width="3.2" />` +
+        `<line x1="-198" y1="81" x2="198" y2="81" stroke="#111111" stroke-width="1.5" stroke-linecap="round" />` +
+        `</g>`
+      );
+
+      partes.push(
+        `<text x="-6" y="132" fill="#111111" text-anchor="middle" dominant-baseline="alphabetic" font-family="'Trebuchet MS', 'Arial Narrow', sans-serif" font-size="38" font-weight="700">delicias al horno</text>`
+      );
+
+      partes.push(`</svg>`);
+      return partes.join("");
+    }
+    function dibujarDivisores() {
+      const canvases = document.querySelectorAll("canvas.divisor-canvas");
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvases.forEach((canvas, idx) => {
+        const ctx = canvas.getContext("2d");
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(1, Math.floor(rect.width));
+        const h = Math.max(1, Math.floor(rect.height));
+
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w / 2;
+        const cy = h / 2;
+        const largo = Math.min(240, w * 0.36);
+
+        ctx.save();
+        ctx.strokeStyle = "rgba(158, 107, 36, 0.45)";
+        ctx.lineWidth = 1;
+
+        ctx.beginPath();
+        ctx.moveTo(cx - largo, cy);
+        ctx.lineTo(cx - 18, cy);
+        ctx.moveTo(cx + 18, cy);
+        ctx.lineTo(cx + largo, cy);
+        ctx.stroke();
+
+        if (idx % 2 === 0) {
+          const r = 6;
+          ctx.strokeStyle = "rgba(31, 71, 58, 0.55)";
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - r);
+          ctx.lineTo(cx + r, cy);
+          ctx.lineTo(cx, cy + r);
+          ctx.lineTo(cx - r, cy);
+          ctx.closePath();
+          ctx.stroke();
+
+          ctx.fillStyle = "rgba(158, 107, 36, 0.75)";
+          ctx.beginPath();
+          ctx.arc(cx, cy, 2, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = "rgba(158, 107, 36, 0.65)";
+          [-7, 0, 7].forEach((dx) => {
+            ctx.beginPath();
+            ctx.arc(cx + dx, cy, dx === 0 ? 2.5 : 1.7, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        ctx.restore();
+      });
+    }
+
+    function refrescarCanvas() {
+      if (!ultimoMenu) return;
+      dibujarEsquinasMarco(document.getElementById("canvasEsquinas"));
+      dibujarDivisores();
+    }
+
+    window.addEventListener("resize", refrescarCanvas, { passive: true });
+
+    function crearSlug(texto, index) {
+      const limpio = String(texto || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+      return limpio || `seccion-${index + 1}`;
+    }
+
+    function construirUrlWhatsapp(contacto) {
+      const telefonoLimpio = sanitizarTelefono(contacto?.whatsappNumero || contacto?.telefono || "");
+      if (!telefonoLimpio) return "";
+      const texto = String(
+        contacto?.mensajeWhatsapp || "Hola Panadería Cantucci, quisiera hacer un pedido."
+      ).trim();
+      return `https://wa.me/${telefonoLimpio}?text=${encodeURIComponent(texto)}`;
+    }
+
+    function renderizarCarta(data) {
+      ultimoMenu = data;
+
+      const negocio = escaparTexto(data.negocio || "PANADERÍA CANTUCCI");
+      const subtitulo = escaparTexto(data.subtitulo || "");
+      const horario = escaparTexto(data.horario || "");
+      const ciudad = escaparTexto(data.ciudad || "");
+      const nota = data.nota ? `<div class="nota-carta">${escaparTexto(data.nota)}</div>` : "";
+      const categorias = Array.isArray(data.categorias) ? data.categorias : [];
+      const contacto = data.contacto || {};
+
+      document.title = `${negocio} · Catálogo al por Mayor`;
+
+      const metaItems = [];
+      if (ciudad) {
+        metaItems.push(`<span><i class="punto-meta" aria-hidden="true"></i>${ciudad}</span>`);
+      }
+      if (horario) {
+        metaItems.push(`<span><i class="punto-meta" aria-hidden="true"></i>${horario}</span>`);
+      }
+
+      const indiceHtml = categorias.length > 1
+        ? `<nav class="indice-secciones" aria-label="Secciones del catálogo">
+            ${categorias
+              .map((cat, i) => {
+                const idSec = crearSlug(cat.nombre, i);
+                const prefijo = cat.numero ? `${cat.numero}. ` : "";
+                return `<a class="indice-link" href="#${idSec}">${escaparTexto(prefijo + (cat.nombre || `Sección ${i + 1}`))}</a>`;
+              })
+              .join("")}
+          </nav>`
+        : "";
+
+      let numeroConsecutivo = 0;
+
+      const seccionesHtml = categorias
+        .map((cat, index) => {
+          const idSec = crearSlug(cat.nombre, index);
+          const prefijoCat = cat.numero ? `${cat.numero}. ` : "";
+          const tituloCat = escaparTexto(prefijoCat + (cat.nombre || "Sección"));
+          const descCat = cat.descripcion
+            ? `<p class="seccion-desc">${escaparTexto(cat.descripcion)}</p>`
+            : "";
+          const items = Array.isArray(cat.items) ? cat.items : [];
+
+          const platosHtml = items
+            .map((item) => {
+              numeroConsecutivo += 1;
+              const numeroStr = String(numeroConsecutivo);
+              const nombre = escaparTexto(item.nombre || "");
+              const precio = item.precio
+                ? `<span class="plato-precio">${escaparTexto(item.precio)}</span>`
+                : "";
+              const presentacion = item.presentacion || item.etiqueta || item.descripcion || "";
+              const etiqueta = presentacion
+                ? `<span class="plato-etiqueta">${escaparTexto(presentacion)}</span>`
+                : "";
+
+              return `
+                <article class="plato">
+                  <div class="plato-linea">
+                    <div class="plato-titulo-grupo">
+                      <span class="plato-numero">${numeroStr}.</span>
+                      <span class="plato-nombre">${nombre}</span>
+                    </div>
+                    ${precio}
+                  </div>
+                  ${etiqueta ? `<div class="plato-detalle-extra">${etiqueta}</div>` : ""}
+                </article>
+              `;
+            })
+            .join("");
+
+          const divisor = index < categorias.length - 1
+            ? `<canvas class="divisor-canvas" aria-hidden="true"></canvas>`
+            : "";
+
+          return `
+            <section class="seccion" id="${idSec}">
+              <div class="seccion-cabecera">
+                <h2 class="seccion-titulo">${tituloCat}</h2>
+                ${descCat}
+              </div>
+              <div class="columnas">
+                ${platosHtml}
+              </div>
+            </section>
+            ${divisor}
+          `;
+        })
+        .join("");
+
+      const urlWhatsapp = construirUrlWhatsapp(contacto);
+      const telefonoVisible = escaparTexto(contacto.telefono || "");
+      const infoPedidos = escaparTexto(contacto.infoPedidos || "");
+
+      const filasContacto = [];
+      if (telefonoVisible) {
+        filasContacto.push(`<li><span class="contacto-etiqueta">WhatsApp Pedidos:</span> ${telefonoVisible}</li>`);
+      }
+
+      const botonWhatsappHtml = urlWhatsapp
+        ? `<a class="btn-whatsapp" href="${escaparTexto(urlWhatsapp)}" target="_blank" rel="noopener noreferrer">
+             <span>Hacer pedido por WhatsApp</span>
+           </a>
+           <span class="whatsapp-ayuda">Atención directa para tiendas y pedidos al por mayor</span>`
+        : "";
+
+      const bloqueContactoHtml = (infoPedidos || filasContacto.length || botonWhatsappHtml)
+        ? `<section class="bloque-contacto" aria-label="Información y pedidos">
+             <div class="contacto-grid">
+               <div>
+                 <h2 class="contacto-titulo">Información y pedidos</h2>
+                 ${infoPedidos ? `<p class="contacto-texto">${infoPedidos}</p>` : ""}
+                 ${filasContacto.length ? `<ul class="contacto-lista">${filasContacto.join("")}</ul>` : ""}
+               </div>
+               <div class="contacto-accion">
+                 ${botonWhatsappHtml}
+               </div>
+             </div>
+           </section>`
+        : "";
+
+      app.innerHTML = `
+        <header class="encabezado">
+          <div class="sello-marca">Catálogo Mayorista · ToqueFácil</div>
+          ${generarLogoSvgString()}
+          <h1>${negocio}</h1>
+          ${subtitulo ? `<p class="subtitulo">${subtitulo}</p>` : ""}
+          ${metaItems.length ? `<div class="barra-meta">${metaItems.join("")}</div>` : ""}
+          ${nota}
+        </header>
+        ${indiceHtml}
+        ${seccionesHtml || '<div class="estado">No hay productos registrados en este catálogo.</div>'}
+        ${bloqueContactoHtml}
+        <footer class="pie-carta">${negocio} · Surtidores Directos para Tiendas</footer>
+      `;
+
+      refrescarCanvas();
+      requestAnimationFrame(refrescarCanvas);
+    }
+
+    async function cargarMenu() {
+      try {
+        const respuesta = await fetch("./menu.json", { cache: "no-store" });
+        if (!respuesta.ok) {
+          throw new Error(`HTTP ${respuesta.status}`);
+        }
+        const menuData = await respuesta.json();
+        renderizarCarta(menuData);
+      } catch (error) {
+        document.getElementById("estado").textContent =
+          "No se pudo cargar menu.json. Asegúrate de publicar index.html junto con menu.json en la misma carpeta.";
+      }
+    }
+
+    cargarMenu();
+  </script>
+</body>
+</html>
