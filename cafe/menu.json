@@ -1,35 +1,138 @@
 {
-  "negocio": "Café del Centro",
-  "subtitulo": "Carta del día · ToqueFácil",
-  "aviso": "Precios en COP · Pregunta por opciones sin azúcar",
+  "negocio": "PANADERÍA CANTUCCI",
+  "subtitulo": "Surtidores directos para tiendas • Venta al por mayor",
+  "horario": "Pedidos al por mayor y servicio a domicilio",
+  "ciudad": "Venta directa para tiendas",
+  "nota": "Producto fresco, excelente margen y alta rotación para tu negocio.",
+  "contacto": {
+    "telefono": "+57 300 000 0000",
+    "whatsappNumero": "573000000000",
+    "mensajeWhatsapp": "Hola Panadería Cantucci, quisiera hacer un pedido al por mayor para mi tienda.",
+    "infoPedidos": "En Panadería Cantucci somos surtidores directos de tiendas al por mayor y contamos con servicio a domicilio. Producto fresco, excelente margen y alta rotación para tu negocio. Haz tu pedido por este medio."
+  },
   "categorias": [
     {
-      "nombre": "Bebidas Calientes",
+      "numero": 1,
+      "nombre": "Panadería Tradicional",
+      "descripcion": "Productos frescos de alta rotación para surtir tu tienda diariamente.",
       "items": [
         {
-          "nombre": "Tinto campesino",
-          "descripcion": "Café filtrado en casa, taza 7 oz",
-          "precio": "$3.500"
+          "codigo": "01",
+          "nombre": "Pan croissant",
+          "descripcion": "Paquete x 10 und.",
+          "presentacion": "Paquete x 10 und.",
+          "precio": "$5.000",
+          "etiqueta": "Paquete x 10 und."
         },
         {
-          "nombre": "Capuchino clásico",
-          "descripcion": "Espresso doble con leche vaporizada",
-          "precio": "$7.500"
+          "codigo": "02",
+          "nombre": "Pan de maíz",
+          "descripcion": "Paquete x 10 und.",
+          "presentacion": "Paquete x 10 und.",
+          "precio": "$5.000",
+          "etiqueta": "Paquete x 10 und."
+        },
+        {
+          "codigo": "03",
+          "nombre": "Mogolla integral",
+          "descripcion": "Paquete x 10 und.",
+          "presentacion": "Paquete x 10 und.",
+          "precio": "$5.000",
+          "etiqueta": "Paquete x 10 und."
+        },
+        {
+          "codigo": "04",
+          "nombre": "Pan aliñado (mediano)",
+          "descripcion": "Presentación x 1 und.",
+          "presentacion": "Presentación x 1 und.",
+          "precio": "$2.000",
+          "etiqueta": "Presentación x 1 und."
+        },
+        {
+          "codigo": "05",
+          "nombre": "Pan aliñado (grande)",
+          "descripcion": "Presentación x 1 und.",
+          "presentacion": "Presentación x 1 und.",
+          "precio": "$3.000",
+          "etiqueta": "Presentación x 1 und."
         }
       ]
     },
     {
-      "nombre": "Panadería y Acompañantes",
+      "numero": 2,
+      "nombre": "Hojaldres y Rellenos",
+      "descripcion": "Hojaldres horneados con rellenos tradicionales listos para exhibición.",
       "items": [
         {
-          "nombre": "Almojábana recién horneada",
-          "descripcion": "Suave y tibia, ideal para acompañar",
-          "precio": "$4.000"
+          "codigo": "06",
+          "nombre": "Chicharrón hojaldrado (guayaba o arequipe)",
+          "descripcion": "Presentación x 1 und.",
+          "presentacion": "Presentación x 1 und.",
+          "precio": "$2.500",
+          "etiqueta": "Presentación x 1 und."
         },
         {
-          "nombre": "Croissant de mantequilla",
-          "descripcion": "Hojaldrado y dorado",
-          "precio": "$6.500"
+          "codigo": "07",
+          "nombre": "Roscón (guayaba o arequipe)",
+          "descripcion": "Presentación x 1 und.",
+          "presentacion": "Presentación x 1 und.",
+          "precio": "$2.500",
+          "etiqueta": "Presentación x 1 und."
+        },
+        {
+          "codigo": "08",
+          "nombre": "Cañas de guayaba",
+          "descripcion": "Presentación x 1 und.",
+          "presentacion": "Presentación x 1 und.",
+          "precio": "$2.500",
+          "etiqueta": "Presentación x 1 und."
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "nombre": "Pasabocas, Tostadas y Galletería",
+      "descripcion": "Empaques prácticos de excelente margen y larga duración en vitrina.",
+      "items": [
+        {
+          "codigo": "09",
+          "nombre": "Achiras",
+          "descripcion": "Paquete x 6 und.",
+          "presentacion": "Paquete x 6 und.",
+          "precio": "$3.000",
+          "etiqueta": "Paquete x 6 und."
+        },
+        {
+          "codigo": "10",
+          "nombre": "Palos de queso",
+          "descripcion": "Paquete x 6 und.",
+          "presentacion": "Paquete x 6 und.",
+          "precio": "$3.000",
+          "etiqueta": "Paquete x 6 und."
+        },
+        {
+          "codigo": "11",
+          "nombre": "Tostadas integrales",
+          "descripcion": "Paquete x 10 und.",
+          "presentacion": "Paquete x 10 und.",
+          "precio": "$3.000",
+          "etiqueta": "Paquete x 10 und."
+        },
+        {
+          "codigo": "12",
+          "nombre": "Tostadas aliñadas",
+          "descripcion": "Paquete x 10 und.",
+          "presentacion": "Paquete x 10 und.",
+          "precio": "$3.000",
+          "etiqueta": "Paquete x 10 und."
+        },
+        {
+          "codigo": "13",
+          "nombre": "Galletas de personajes",
+          "descripcion": "Presentación x 1 und.",
+          "presentacion": "Presentación x 1 und.",
+          "precio": "$2.500",
+          "etiqueta": "Presentación x 1 und."
         }
       ]
     }
