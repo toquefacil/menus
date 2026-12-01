@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PANADERÍA CANTUCCI · Catálogo al por Mayor</title>
+  <style>
+    :root {
+      --papel: #f9f4ea;
+      --papel-oscuro: #efe7d6;
+      --mesa: #1c1916;
+      --tinta: #1a1714;
+      --tinta-suave: #5e5549;
+      --borde: #d5c7b0;
+      --dorado: #9e6b24;
+      --esmeralda: #1f473a;
+      --esmeralda-claro: #e7efe9;
+      --whatsapp: #1e5e43;
+      --sombra-hoja: 0 24px 60px rgba(0, 0, 0, 0.36);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 22px 12px 54px;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 20% 0%, #342d25 0%, transparent 52%),
+        radial-gradient(circle at 85% 15%, #24332c 0%, transparent 48%),
+        var(--mesa);
+      color: var(--tinta);
+      line-height: 1.44;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .carta {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--papel);
+      border-radius: 6px;
+      padding: 16px;
+      box-shadow: var(--sombra-hoja);
+    }
+
+    .carta-marco {
+      position: relative;
+      border: 1px solid var(--borde);
+      border-radius: 4px;
+      padding: 28px 24px 32px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(239, 231, 214, 0.25) 100%);
+    }
+
+    .canvas-esquinas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .contenido-carta {
+      position: relative;
+      z-index: 1;
+    }
+
+    .encabezado {
+      text-align: center;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .sello-marca {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dorado);
+      margin-bottom: 10px;
+    }
+
+    .canvas-logo {
+      display: block;
+      width: 100%;
+      max-width: 280px;
+      aspect-ratio: 1 / 1;
+      height: auto;
+      margin: 0 auto 10px;
+      filter: drop-shadow(0 8px 18px rgba(42, 24, 16, 0.16));
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.65rem, 4.8vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.12;
+      color: var(--tinta);
+    }
+
+    .subtitulo {
+      margin: 6px auto 0;
+      max-width: 600px;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--tinta-suave);
+    }
+
+    .barra-meta {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 18px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.78rem;
+      color: var(--tinta-suave);
+    }
+
+    .barra-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .punto-meta {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--dorado);
+      display: inline-block;
+    }
+
+    .nota-carta {
+      margin: 14px auto 0;
+      max-width: 640px;
+      padding: 10px 16px;
+      border-top: 1px dashed var(--borde);
+      border-bottom: 1px dashed var(--borde);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.82rem;
+      color: var(--tinta-suave);
+    }
+
+    .indice-secciones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .indice-link {
+      text-decoration: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--esmeralda);
+      background: var(--esmeralda-claro);
+      border: 1px solid rgba(31, 71, 58, 0.2);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .indice-link:hover {
+      background: var(--esmeralda);
+      color: #ffffff;
+    }
+
+    .seccion {
+      scroll-margin-top: 16px;
+      margin-bottom: 14px;
+    }
+
+    .seccion-cabecera {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .seccion-titulo {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--esmeralda);
+    }
+
+    .seccion-desc {
+      margin: 4px auto 0;
+      max-width: 560px;
+      font-style: italic;
+      font-size: 0.88rem;
+      color: var(--tinta-suave);
+    }
+
+    .columnas {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 34px;
+      row-gap: 12px;
+      align-items: start;
+    }
+
+    .plato {
+      padding: 8px 10px 10px;
+      border-radius: 4px;
+      border-bottom: 1px dotted #d7cbb7;
+    }
+
+    .plato-linea {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .plato-titulo-grupo {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .plato-numero {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--esmeralda);
+      background: var(--esmeralda-claro);
+      border: 1px solid rgba(31, 71, 58, 0.25);
+      padding: 1px 7px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .plato-nombre {
+      font-size: 1.01rem;
+      font-weight: 700;
