@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Carta · ToqueFácil</title>
+  <title>PANADERÍA CANTUCCI · Catálogo al por Mayor</title>
   <style>
     :root {
-      --papel: #faf6ee;
-      --mesa: #23201c;
-      --tinta: #1d1a16;
-      --tinta-suave: #695f52;
-      --borde-fino: #d8ccb8;
-      --dorado: #9c6b27;
-      --acento: #26463b;
-      --sombra: 0 18px 42px rgba(0, 0, 0, 0.28);
+      --papel: #f9f4ea;
+      --papel-oscuro: #efe7d6;
+      --mesa: #1c1916;
+      --tinta: #1a1714;
+      --tinta-suave: #5e5549;
+      --borde: #d5c7b0;
+      --dorado: #9e6b24;
+      --esmeralda: #1f473a;
+      --esmeralda-claro: #e7efe9;
+      --whatsapp: #1e5e43;
+      --sombra-hoja: 0 24px 60px rgba(0, 0, 0, 0.36);
     }
 
     * {
@@ -26,115 +29,200 @@
 
     body {
       margin: 0;
-      padding: 20px 12px 44px;
+      padding: 22px 12px 54px;
       font-family: Georgia, "Times New Roman", serif;
-      background: radial-gradient(circle at top, #36312a 0%, var(--mesa) 70%);
+      background:
+        radial-gradient(circle at 20% 0%, #342d25 0%, transparent 52%),
+        radial-gradient(circle at 85% 15%, #24332c 0%, transparent 48%),
+        var(--mesa);
       color: var(--tinta);
-      line-height: 1.42;
+      line-height: 1.44;
       -webkit-font-smoothing: antialiased;
     }
 
     .carta {
-      position: relative;
-      max-width: 860px;
+      max-width: 920px;
       margin: 0 auto;
       background: var(--papel);
       border-radius: 6px;
       padding: 16px;
-      box-shadow: var(--sombra);
+      box-shadow: var(--sombra-hoja);
     }
 
     .carta-marco {
       position: relative;
-      border: 1px solid var(--borde-fino);
+      border: 1px solid var(--borde);
       border-radius: 4px;
-      padding: 24px 22px 28px;
-      overflow: hidden;
+      padding: 28px 24px 32px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(239, 231, 214, 0.25) 100%);
+    }
+
+    .canvas-esquinas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .contenido-carta {
+      position: relative;
+      z-index: 1;
     }
 
     .encabezado {
-      position: relative;
       text-align: center;
-      padding-bottom: 16px;
+      padding-bottom: 18px;
       margin-bottom: 24px;
-      border-bottom: 1px solid var(--borde-fino);
+      border-bottom: 1px solid var(--borde);
     }
 
-    .canvas-encabezado {
-      display: block;
-      width: 100%;
-      height: 44px;
-      margin: 0 auto 6px;
-    }
-
-    .sello {
+    .sello-marca {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
+      font-weight: 800;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--dorado);
       margin-bottom: 6px;
     }
 
+    .canvas-emblema {
+      display: block;
+      width: 100%;
+      max-width: 520px;
+      height: 76px;
+      margin: 0 auto 8px;
+    }
+
     h1 {
       margin: 0;
-      font-size: clamp(1.65rem, 5vw, 2.35rem);
+      font-size: clamp(1.8rem, 5.2vw, 2.65rem);
       font-weight: 700;
       letter-spacing: 0.02em;
-      line-height: 1.15;
+      line-height: 1.12;
       color: var(--tinta);
     }
 
     .subtitulo {
-      margin: 8px 0 0;
+      margin: 8px auto 0;
+      max-width: 600px;
       font-style: italic;
-      font-size: 0.98rem;
+      font-size: 1rem;
       color: var(--tinta-suave);
     }
 
-    .aviso {
-      margin: 14px auto 0;
-      max-width: 540px;
-      padding: 8px 14px;
-      border-top: 1px dashed var(--borde-fino);
-      border-bottom: 1px dashed var(--borde-fino);
+    .barra-meta {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 18px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.78rem;
+      color: var(--tinta-suave);
+    }
+
+    .barra-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .punto-meta {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--dorado);
+      display: inline-block;
+    }
+
+    .nota-carta {
+      margin: 16px auto 0;
+      max-width: 640px;
+      padding: 10px 16px;
+      border-top: 1px dashed var(--borde);
+      border-bottom: 1px dashed var(--borde);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 0.82rem;
       color: var(--tinta-suave);
     }
 
-    .seccion {
-      margin-bottom: 22px;
+    .indice-secciones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
     }
 
-    .seccion:last-of-type {
-      margin-bottom: 8px;
+    .indice-link {
+      text-decoration: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--esmeralda);
+      background: var(--esmeralda-claro);
+      border: 1px solid rgba(31, 71, 58, 0.2);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .indice-link:hover {
+      background: var(--esmeralda);
+      color: #ffffff;
+    }
+
+    .seccion {
+      scroll-margin-top: 16px;
+      margin-bottom: 14px;
+    }
+
+    .seccion-cabecera {
+      text-align: center;
+      margin-bottom: 16px;
     }
 
     .seccion-titulo {
-      margin: 0 0 14px;
-      text-align: center;
+      margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.94rem;
+      font-size: 1rem;
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--acento);
+      color: var(--esmeralda);
     }
 
-    /* Dos columnas tipo carta de restaurante */
+    .seccion-desc {
+      margin: 4px auto 0;
+      max-width: 560px;
+      font-style: italic;
+      font-size: 0.88rem;
+      color: var(--tinta-suave);
+    }
+
     .columnas {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 32px;
+      column-gap: 34px;
       row-gap: 14px;
       align-items: start;
     }
 
     .plato {
-      padding-bottom: 10px;
-      border-bottom: 1px dotted #dfd4c2;
+      padding: 8px 10px 11px;
+      border-radius: 4px;
+      border-bottom: 1px dotted #d7cbb7;
+      transition: background-color 0.16s ease;
+    }
+
+    .plato:hover {
+      background: rgba(255, 255, 255, 0.48);
     }
 
     .plato-linea {
@@ -144,65 +232,211 @@
       gap: 10px;
     }
 
+    .plato-titulo-grupo {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .plato-codigo {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--esmeralda);
+      background: var(--esmeralda-claro);
+      border: 1px solid rgba(31, 71, 58, 0.25);
+      padding: 1px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
     .plato-nombre {
-      font-size: 1rem;
+      font-size: 1.01rem;
       font-weight: 700;
       color: var(--tinta);
     }
 
     .plato-precio {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.92rem;
-      font-weight: 700;
+      font-size: 0.93rem;
+      font-weight: 800;
       color: var(--tinta);
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .plato-etiqueta {
-      display: inline-block;
-      margin-top: 3px;
-      margin-right: 6px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.67rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--dorado);
+    .plato-detalle-extra {
+      margin-top: 5px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
     }
 
-    .plato-desc {
-      margin-top: 3px;
-      font-size: 0.86rem;
-      font-style: italic;
-      color: var(--tinta-suave);
-      line-height: 1.35;
+    .plato-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .plato-etiqueta {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dorado);
+      background: rgba(158, 107, 36, 0.11);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .btn-pedir-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--whatsapp);
+      background: rgba(30, 94, 67, 0.09);
+      border: 1px solid rgba(30, 94, 67, 0.22);
+      padding: 2px 8px;
+      border-radius: 999px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-pedir-item:hover {
+      background: var(--whatsapp);
+      color: #ffffff;
     }
 
     .divisor-canvas {
       display: block;
       width: 100%;
-      height: 22px;
-      margin: 14px 0 10px;
+      height: 30px;
+      margin: 14px 0 12px;
+    }
+
+    .bloque-contacto {
+      margin-top: 26px;
+      padding: 20px;
+      border-radius: 6px;
+      background: var(--papel-oscuro);
+      border: 1px solid var(--borde);
+    }
+
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .contacto-titulo {
+      margin: 0 0 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--esmeralda);
+    }
+
+    .contacto-texto {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      color: var(--tinta);
+      line-height: 1.45;
+    }
+
+    .contacto-lista {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.86rem;
+      color: var(--tinta);
+    }
+
+    .contacto-lista li {
+      padding: 3px 0;
+    }
+
+    .contacto-etiqueta {
+      font-weight: 700;
+      color: var(--tinta-suave);
+    }
+
+    .contacto-accion {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      background: var(--whatsapp);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 8px 20px rgba(30, 94, 67, 0.25);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-whatsapp:hover {
+      background: #174b35;
+      transform: translateY(-1px);
+    }
+
+    .btn-whatsapp:active {
+      transform: translateY(0);
+    }
+
+    .whatsapp-ayuda {
+      text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.76rem;
+      color: var(--tinta-suave);
     }
 
     .estado {
-      padding: 28px 16px;
+      padding: 32px 16px;
       text-align: center;
       font-style: italic;
       color: var(--tinta-suave);
     }
 
     .pie-carta {
-      margin-top: 22px;
+      margin-top: 20px;
       padding-top: 12px;
-      border-top: 1px solid var(--borde-fino);
+      border-top: 1px solid var(--borde);
       text-align: center;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--tinta-suave);
+    }
+
+    @media (max-width: 680px) {
+      .contacto-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 580px) {
@@ -211,7 +445,7 @@
       }
 
       .carta-marco {
-        padding: 18px 14px 22px;
+        padding: 18px 14px 24px;
       }
 
       .columnas {
@@ -223,82 +457,13 @@
 </head>
 <body>
   <main class="carta">
-    <div class="carta-marco" id="app">
-      <div class="estado" id="estado">Preparando la carta...</div>
+    <div class="carta-marco" id="marcoCarta">
+      <canvas class="canvas-esquinas" id="canvasEsquinas" aria-hidden="true"></canvas>
+      <div class="contenido-carta" id="app">
+        <div class="estado" id="estado">Cargando catálogo desde menu.json...</div>
+      </div>
     </div>
   </main>
-
-  <script id="menu-data" type="application/json">
-    {
-      "negocio": "Café del Centro",
-      "subtitulo": "Carta de bebidas · ToqueFácil",
-      "categorias": [
-        {
-          "nombre": "Bebidas Calientes",
-          "items": [
-            {
-              "nombre": "Tinto campesino",
-              "descripcion": "Café filtrado en casa, taza 7 oz",
-              "precio": "$3.500",
-              "etiqueta": "Clásico"
-            },
-            {
-              "nombre": "Espresso doble",
-              "descripcion": "Extracción intensa con crema dorada",
-              "precio": "$5.500"
-            },
-            {
-              "nombre": "Capuchino clásico",
-              "descripcion": "Espresso doble con leche vaporizada",
-              "precio": "$7.500",
-              "etiqueta": "Favorito"
-            },
-            {
-              "nombre": "Latte vainilla",
-              "descripcion": "Leche cremosa con toque suave de vainilla",
-              "precio": "$8.200"
-            },
-            {
-              "nombre": "Chocolate de la casa",
-              "descripcion": "Cacao artesanal disuelto en leche caliente",
-              "precio": "$7.800"
-            },
-            {
-              "nombre": "Aromática de hierbas",
-              "descripcion": "Infusión fresca de hierbabuena y cidrón",
-              "precio": "$4.000"
-            }
-          ]
-        },
-        {
-          "nombre": "Bebidas Frías",
-          "items": [
-            {
-              "nombre": "Café frío de la casa",
-              "descripcion": "Espresso concentrado sobre hielo y leche",
-              "precio": "$8.500",
-              "etiqueta": "Nuevo"
-            },
-            {
-              "nombre": "Cold brew cítrico",
-              "descripcion": "Infusión en frío con nota de naranja",
-              "precio": "$9.000"
-            },
-            {
-              "nombre": "Limonada de hierbabuena",
-              "descripcion": "Jugo de limón recién exprimido y hielo",
-              "precio": "$7.000"
-            },
-            {
-              "nombre": "Milo frío cremoso",
-              "descripcion": "Batido frío con espuma ligera",
-              "precio": "$8.000"
-            }
-          ]
-        }
-      ]
-    }
-  </script>
 
   <script>
     const app = document.getElementById("app");
@@ -313,7 +478,68 @@
         .replace(/'/g, "&#39;");
     }
 
-    function dibujarAdornoEncabezado(canvas) {
+    function sanitizarTelefono(numero) {
+      return String(numero ?? "").replace(/\D+/g, "");
+    }
+
+    function dibujarEsquinasMarco(canvas) {
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.floor(rect.width));
+      const h = Math.max(1, Math.floor(rect.height));
+
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      const pad = 8;
+      const len = Math.min(46, Math.min(w, h) * 0.08);
+
+      const esquinas = [
+        { x: pad, y: pad, sx: 1, sy: 1 },
+        { x: w - pad, y: pad, sx: -1, sy: 1 },
+        { x: pad, y: h - pad, sx: 1, sy: -1 },
+        { x: w - pad, y: h - pad, sx: -1, sy: -1 }
+      ];
+
+      ctx.save();
+      for (const esq of esquinas) {
+        ctx.save();
+        ctx.translate(esq.x, esq.y);
+        ctx.scale(esq.sx, esq.sy);
+
+        ctx.strokeStyle = "rgba(158, 107, 36, 0.55)";
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(0, len);
+        ctx.lineTo(0, 0);
+        ctx.lineTo(len, 0);
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(31, 71, 58, 0.35)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(6, len * 0.72);
+        ctx.lineTo(6, 6);
+        ctx.lineTo(len * 0.72, 6);
+        ctx.stroke();
+
+        ctx.fillStyle = "rgba(158, 107, 36, 0.65)";
+        ctx.beginPath();
+        ctx.moveTo(12, 12);
+        ctx.quadraticCurveTo(22, 10, 26, 20);
+        ctx.quadraticCurveTo(16, 22, 12, 12);
+        ctx.fill();
+
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    function dibujarEmblemaPanaderia(canvas) {
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
       const rect = canvas.getBoundingClientRect();
@@ -327,38 +553,79 @@
       ctx.clearRect(0, 0, w, h);
 
       const cx = w / 2;
-      const cy = h / 2;
-      const anchoLinea = Math.min(160, w * 0.28);
+      const cy = h * 0.58;
+      const ala = Math.min(185, w * 0.34);
 
       ctx.save();
-      ctx.strokeStyle = "rgba(156, 107, 39, 0.55)";
-      ctx.fillStyle = "rgba(38, 70, 59, 0.7)";
-      ctx.lineWidth = 1;
 
+      ctx.strokeStyle = "rgba(158, 107, 36, 0.45)";
+      ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(cx - anchoLinea - 18, cy);
-      ctx.lineTo(cx - 18, cy);
-      ctx.moveTo(cx + 18, cy);
-      ctx.lineTo(cx + anchoLinea + 18, cy);
+      ctx.moveTo(cx - ala - 28, cy - 2);
+      ctx.lineTo(cx - 32, cy - 2);
+      ctx.moveTo(cx - ala - 12, cy + 3);
+      ctx.lineTo(cx - 32, cy + 3);
+
+      ctx.moveTo(cx + 32, cy - 2);
+      ctx.lineTo(cx + ala + 28, cy - 2);
+      ctx.moveTo(cx + 32, cy + 3);
+      ctx.lineTo(cx + ala + 12, cy + 3);
       ctx.stroke();
 
-      const dibujarRombo = (x, y, r) => {
+      const rombo = (x, y, r) => {
         ctx.beginPath();
         ctx.moveTo(x, y - r);
         ctx.lineTo(x + r, y);
         ctx.lineTo(x, y + r);
         ctx.lineTo(x - r, y);
         ctx.closePath();
-        ctx.stroke();
+        ctx.fillStyle = "rgba(158, 107, 36, 0.65)";
+        ctx.fill();
       };
+      rombo(cx - ala - 34, cy, 3);
+      rombo(cx + ala + 34, cy, 3);
 
-      dibujarRombo(cx, cy, 6);
-      dibujarRombo(cx - 13, cy, 3);
-      dibujarRombo(cx + 13, cy, 3);
+      ctx.strokeStyle = "rgba(31, 71, 58, 0.35)";
+      ctx.lineWidth = 1.2;
+      ctx.lineCap = "round";
+      [-8, 0, 8].forEach((offsetX, i) => {
+        ctx.beginPath();
+        const baseX = cx + offsetX;
+        const baseY = cy - 17;
+        ctx.moveTo(baseX, baseY);
+        ctx.bezierCurveTo(
+          baseX - 4,
+          baseY - 5,
+          baseX + 4,
+          baseY - 9,
+          baseX,
+          baseY - 14 - (i === 1 ? 2 : 0)
+        );
+        ctx.stroke();
+      });
 
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-0.18);
+
+      ctx.fillStyle = "rgba(158, 107, 36, 0.16)";
+      ctx.strokeStyle = "rgba(31, 71, 58, 0.8)";
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.arc(cx, cy, 1.8, 0, Math.PI * 2);
+      ctx.ellipse(0, 0, 18, 9.5, 0, 0, Math.PI * 2);
       ctx.fill();
+      ctx.stroke();
+
+      ctx.strokeStyle = "rgba(158, 107, 36, 0.88)";
+      ctx.lineWidth = 1.3;
+      [-7, 0, 7].forEach((dx) => {
+        ctx.beginPath();
+        ctx.moveTo(dx - 2, -5);
+        ctx.quadraticCurveTo(dx + 1, 0, dx - 2, 5);
+        ctx.stroke();
+      });
+
+      ctx.restore();
       ctx.restore();
     }
 
@@ -379,75 +646,156 @@
 
         const cx = w / 2;
         const cy = h / 2;
-        const largo = Math.min(200, w * 0.34);
+        const largo = Math.min(240, w * 0.36);
 
         ctx.save();
-        ctx.strokeStyle = "rgba(156, 107, 39, 0.45)";
+        ctx.strokeStyle = "rgba(158, 107, 36, 0.45)";
         ctx.lineWidth = 1;
 
         ctx.beginPath();
         ctx.moveTo(cx - largo, cy);
-        ctx.lineTo(cx - 10, cy);
-        ctx.moveTo(cx + 10, cy);
+        ctx.lineTo(cx - 18, cy);
+        ctx.moveTo(cx + 18, cy);
         ctx.lineTo(cx + largo, cy);
         ctx.stroke();
 
-        const r = 4 + (idx % 2);
-        ctx.beginPath();
-        ctx.moveTo(cx, cy - r);
-        ctx.quadraticCurveTo(cx, cy, cx + r, cy);
-        ctx.quadraticCurveTo(cx, cy, cx, cy + r);
-        ctx.quadraticCurveTo(cx, cy, cx - r, cy);
-        ctx.quadraticCurveTo(cx, cy, cx, cy - r);
-        ctx.stroke();
+        if (idx % 2 === 0) {
+          const r = 6;
+          ctx.strokeStyle = "rgba(31, 71, 58, 0.55)";
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - r);
+          ctx.lineTo(cx + r, cy);
+          ctx.lineTo(cx, cy + r);
+          ctx.lineTo(cx - r, cy);
+          ctx.closePath();
+          ctx.stroke();
+
+          ctx.fillStyle = "rgba(158, 107, 36, 0.75)";
+          ctx.beginPath();
+          ctx.arc(cx, cy, 2, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = "rgba(158, 107, 36, 0.65)";
+          [-7, 0, 7].forEach((dx) => {
+            ctx.beginPath();
+            ctx.arc(cx + dx, cy, dx === 0 ? 2.5 : 1.7, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
         ctx.restore();
       });
     }
 
     function refrescarCanvas() {
       if (!ultimoMenu) return;
-      dibujarAdornoEncabezado(document.getElementById("adornoCabecera"));
+      dibujarEsquinasMarco(document.getElementById("canvasEsquinas"));
+      dibujarEmblemaPanaderia(document.getElementById("emblemaCafe"));
       dibujarDivisores();
     }
 
     window.addEventListener("resize", refrescarCanvas, { passive: true });
 
+    function crearSlug(texto, index) {
+      const limpio = String(texto || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+      return limpio || `seccion-${index + 1}`;
+    }
+
+    function construirUrlWhatsapp(contacto, mensajePersonalizado) {
+      const telefonoLimpio = sanitizarTelefono(contacto?.whatsappNumero || contacto?.telefono || "");
+      if (!telefonoLimpio) return "";
+      const texto = String(
+        mensajePersonalizado || contacto?.mensajeWhatsapp || "Hola, quisiera hacer un pedido."
+      ).trim();
+      return `https://wa.me/${telefonoLimpio}?text=${encodeURIComponent(texto)}`;
+    }
+
     function renderizarCarta(data) {
       ultimoMenu = data;
 
-      const negocio = escaparTexto(data.negocio || "Carta");
+      const negocio = escaparTexto(data.negocio || "PANADERÍA CANTUCCI");
       const subtitulo = escaparTexto(data.subtitulo || "");
-      const aviso = data.aviso ? `<div class="aviso">${escaparTexto(data.aviso)}</div>` : "";
+      const horario = escaparTexto(data.horario || "");
+      const ciudad = escaparTexto(data.ciudad || "");
+      const nota = data.nota ? `<div class="nota-carta">${escaparTexto(data.nota)}</div>` : "";
       const categorias = Array.isArray(data.categorias) ? data.categorias : [];
+      const contacto = data.contacto || {};
 
-      document.title = `${negocio} · ToqueFácil`;
+      document.title = `${negocio} · Catálogo al por Mayor`;
+
+      const metaItems = [];
+      if (ciudad) {
+        metaItems.push(`<span><i class="punto-meta" aria-hidden="true"></i>${ciudad}</span>`);
+      }
+      if (horario) {
+        metaItems.push(`<span><i class="punto-meta" aria-hidden="true"></i>${horario}</span>`);
+      }
+
+      const indiceHtml = categorias.length > 1
+        ? `<nav class="indice-secciones" aria-label="Secciones del catálogo">
+            ${categorias
+              .map((cat, i) => {
+                const idSec = crearSlug(cat.nombre, i);
+                const prefijo = cat.numero ? `${cat.numero}. ` : "";
+                return `<a class="indice-link" href="#${idSec}">${escaparTexto(prefijo + (cat.nombre || `Sección ${i + 1}`))}</a>`;
+              })
+              .join("")}
+          </nav>`
+        : "";
+
+      let contadorGlobal = 0;
 
       const seccionesHtml = categorias
         .map((cat, index) => {
-          const tituloCat = escaparTexto(cat.nombre || "Sección");
+          const idSec = crearSlug(cat.nombre, index);
+          const prefijoCat = cat.numero ? `${cat.numero}. ` : "";
+          const tituloCat = escaparTexto(prefijoCat + (cat.nombre || "Sección"));
+          const descCat = cat.descripcion
+            ? `<p class="seccion-desc">${escaparTexto(cat.descripcion)}</p>`
+            : "";
           const items = Array.isArray(cat.items) ? cat.items : [];
 
           const platosHtml = items
             .map((item) => {
+              contadorGlobal += 1;
+              const codigoRaw = item.codigo
+                ? String(item.codigo).trim()
+                : String(contadorGlobal).padStart(2, "0");
+              const codigo = escaparTexto(codigoRaw);
               const nombre = escaparTexto(item.nombre || "");
               const precio = item.precio
                 ? `<span class="plato-precio">${escaparTexto(item.precio)}</span>`
                 : "";
-              const desc = item.descripcion
-                ? `<div class="plato-desc">${escaparTexto(item.descripcion)}</div>`
+              const presentacion = item.presentacion || item.etiqueta || item.descripcion || "";
+              const etiqueta = presentacion
+                ? `<span class="plato-etiqueta">${escaparTexto(presentacion)}</span>`
                 : "";
-              const etiqueta = item.etiqueta
-                ? `<span class="plato-etiqueta">${escaparTexto(item.etiqueta)}</span>`
+
+              const msgItem = `Hola ${data.negocio || "Panadería Cantucci"}, quiero pedir el producto #${codigoRaw} - ${item.nombre || ""}${presentacion ? ` (${presentacion})` : ""}${item.precio ? ` · ${item.precio}` : ""}.`;
+              const urlItemWhatsapp = construirUrlWhatsapp(contacto, msgItem);
+
+              const botonPedirItem = urlItemWhatsapp
+                ? `<a class="btn-pedir-item" href="${escaparTexto(urlItemWhatsapp)}" target="_blank" rel="noopener noreferrer" aria-label="Pedir #${codigo} ${nombre} por WhatsApp">Pedir #${codigo} ↗</a>`
                 : "";
 
               return `
                 <article class="plato">
                   <div class="plato-linea">
-                    <span class="plato-nombre">${nombre}</span>
+                    <div class="plato-titulo-grupo">
+                      <span class="plato-codigo">#${codigo}</span>
+                      <span class="plato-nombre">${nombre}</span>
+                    </div>
                     ${precio}
                   </div>
-                  ${desc}
-                  ${etiqueta}
+                  <div class="plato-detalle-extra">
+                    <div class="plato-tags">${etiqueta}</div>
+                    ${botonPedirItem}
+                  </div>
                 </article>
               `;
             })
@@ -458,8 +806,11 @@
             : "";
 
           return `
-            <section class="seccion">
-              <h2 class="seccion-titulo">${tituloCat}</h2>
+            <section class="seccion" id="${idSec}">
+              <div class="seccion-cabecera">
+                <h2 class="seccion-titulo">${tituloCat}</h2>
+                ${descCat}
+              </div>
               <div class="columnas">
                 ${platosHtml}
               </div>
@@ -469,29 +820,71 @@
         })
         .join("");
 
+      const urlWhatsapp = construirUrlWhatsapp(contacto);
+      const telefonoVisible = escaparTexto(contacto.telefono || "");
+      const infoPedidos = escaparTexto(contacto.infoPedidos || "");
+
+      const filasContacto = [];
+      if (telefonoVisible) {
+        filasContacto.push(`<li><span class="contacto-etiqueta">WhatsApp Pedidos:</span> ${telefonoVisible}</li>`);
+      }
+
+      const botonWhatsappHtml = urlWhatsapp
+        ? `<a class="btn-whatsapp" href="${escaparTexto(urlWhatsapp)}" target="_blank" rel="noopener noreferrer">
+             <span>Hacer pedido por WhatsApp</span>
+           </a>
+           <span class="whatsapp-ayuda">Atención directa para tiendas y pedidos al por mayor</span>`
+        : "";
+
+      const bloqueContactoHtml = (infoPedidos || filasContacto.length || botonWhatsappHtml)
+        ? `<section class="bloque-contacto" aria-label="Información y pedidos">
+             <div class="contacto-grid">
+               <div>
+                 <h2 class="contacto-titulo">Información y pedidos</h2>
+                 ${infoPedidos ? `<p class="contacto-texto">${infoPedidos}</p>` : ""}
+                 ${filasContacto.length ? `<ul class="contacto-lista">${filasContacto.join("")}</ul>` : ""}
+               </div>
+               <div class="contacto-accion">
+                 ${botonWhatsappHtml}
+               </div>
+             </div>
+           </section>`
+        : "";
+
       app.innerHTML = `
         <header class="encabezado">
-          <div class="sello">ToqueFácil</div>
-          <canvas class="canvas-encabezado" id="adornoCabecera" aria-hidden="true"></canvas>
+          <div class="sello-marca">Catálogo Mayorista · ToqueFácil</div>
+          <canvas class="canvas-emblema" id="emblemaCafe" aria-hidden="true"></canvas>
           <h1>${negocio}</h1>
           ${subtitulo ? `<p class="subtitulo">${subtitulo}</p>` : ""}
-          ${aviso}
+          ${metaItems.length ? `<div class="barra-meta">${metaItems.join("")}</div>` : ""}
+          ${nota}
         </header>
-        ${seccionesHtml || '<div class="estado">No hay platos registrados en esta carta.</div>'}
-        <footer class="pie-carta">Carta digital · ToqueFácil</footer>
+        ${indiceHtml}
+        ${seccionesHtml || '<div class="estado">No hay productos registrados en este catálogo.</div>'}
+        ${bloqueContactoHtml}
+        <footer class="pie-carta">${negocio} · Surtidores Directos para Tiendas</footer>
       `;
 
       refrescarCanvas();
+      requestAnimationFrame(refrescarCanvas);
     }
 
-    try {
-      const rawJson = document.getElementById("menu-data").textContent;
-      const menuData = JSON.parse(rawJson);
-      renderizarCarta(menuData);
-    } catch {
-      document.getElementById("estado").textContent =
-        "No se pudo cargar la carta en este momento.";
+    async function cargarMenu() {
+      try {
+        const respuesta = await fetch("./menu.json", { cache: "no-store" });
+        if (!respuesta.ok) {
+          throw new Error(`HTTP ${respuesta.status}`);
+        }
+        const menuData = await respuesta.json();
+        renderizarCarta(menuData);
+      } catch (error) {
+        document.getElementById("estado").textContent =
+          "No se pudo cargar menu.json. Abre la página desde un servidor web (GitHub Pages o Live Server) junto al archivo menu.json.";
+      }
     }
+
+    cargarMenu();
   </script>
 </body>
 </html>
