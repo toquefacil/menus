@@ -86,28 +86,30 @@
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--dorado);
-      margin-bottom: 6px;
+      margin-bottom: 10px;
     }
 
-    .canvas-emblema {
+    .canvas-logo {
       display: block;
       width: 100%;
-      max-width: 520px;
-      height: 76px;
-      margin: 0 auto 8px;
+      max-width: 245px;
+      aspect-ratio: 1 / 1;
+      height: auto;
+      margin: 0 auto 10px;
+      filter: drop-shadow(0 8px 18px rgba(42, 24, 16, 0.14));
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(1.8rem, 5.2vw, 2.65rem);
+      font-size: clamp(1.65rem, 4.8vw, 2.35rem);
       font-weight: 700;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
       line-height: 1.12;
       color: var(--tinta);
     }
 
     .subtitulo {
-      margin: 8px auto 0;
+      margin: 6px auto 0;
       max-width: 600px;
       font-style: italic;
       font-size: 1rem;
@@ -115,7 +117,7 @@
     }
 
     .barra-meta {
-      margin-top: 14px;
+      margin-top: 12px;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
@@ -140,7 +142,7 @@
     }
 
     .nota-carta {
-      margin: 16px auto 0;
+      margin: 14px auto 0;
       max-width: 640px;
       padding: 10px 16px;
       border-top: 1px dashed var(--borde);
@@ -210,19 +212,14 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: 34px;
-      row-gap: 14px;
+      row-gap: 12px;
       align-items: start;
     }
 
     .plato {
-      padding: 8px 10px 11px;
+      padding: 8px 10px 10px;
       border-radius: 4px;
       border-bottom: 1px dotted #d7cbb7;
-      transition: background-color 0.16s ease;
-    }
-
-    .plato:hover {
-      background: rgba(255, 255, 255, 0.48);
     }
 
     .plato-linea {
@@ -235,19 +232,18 @@
     .plato-titulo-grupo {
       display: inline-flex;
       align-items: baseline;
-      gap: 7px;
+      gap: 8px;
       min-width: 0;
     }
 
-    .plato-codigo {
+    .plato-numero {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.72rem;
+      font-size: 0.76rem;
       font-weight: 800;
-      letter-spacing: 0.04em;
       color: var(--esmeralda);
       background: var(--esmeralda-claro);
       border: 1px solid rgba(31, 71, 58, 0.25);
-      padding: 1px 6px;
+      padding: 1px 7px;
       border-radius: 4px;
       flex-shrink: 0;
     }
@@ -272,48 +268,19 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .plato-tags {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       gap: 6px;
     }
 
     .plato-etiqueta {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.66rem;
+      font-size: 0.67rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--dorado);
       background: rgba(158, 107, 36, 0.11);
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-
-    .btn-pedir-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.69rem;
-      font-weight: 700;
-      text-decoration: none;
-      color: var(--whatsapp);
-      background: rgba(30, 94, 67, 0.09);
-      border: 1px solid rgba(30, 94, 67, 0.22);
       padding: 2px 8px;
       border-radius: 999px;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .btn-pedir-item:hover {
-      background: var(--whatsapp);
-      color: #ffffff;
     }
 
     .divisor-canvas {
@@ -385,13 +352,13 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 13px 18px;
+      padding: 14px 20px;
       border-radius: 999px;
       background: var(--whatsapp);
       color: #ffffff;
       text-decoration: none;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
       letter-spacing: 0.02em;
       box-shadow: 0 8px 20px rgba(30, 94, 67, 0.25);
@@ -450,7 +417,11 @@
 
       .columnas {
         grid-template-columns: 1fr;
-        row-gap: 12px;
+        row-gap: 10px;
+      }
+
+      .canvas-logo {
+        max-width: 215px;
       }
     }
   </style>
@@ -460,7 +431,7 @@
     <div class="carta-marco" id="marcoCarta">
       <canvas class="canvas-esquinas" id="canvasEsquinas" aria-hidden="true"></canvas>
       <div class="contenido-carta" id="app">
-        <div class="estado" id="estado">Cargando catálogo desde menu.json...</div>
+        <div class="estado" id="estado">Cargando catálogo...</div>
       </div>
     </div>
   </main>
@@ -539,93 +510,410 @@
       ctx.restore();
     }
 
-    function dibujarEmblemaPanaderia(canvas) {
+    function dibujarLogoCantucci(canvas) {
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
       const rect = canvas.getBoundingClientRect();
+      const size = Math.max(180, Math.floor(rect.width || 240));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.max(1, Math.floor(rect.width));
-      const h = Math.max(1, Math.floor(rect.height));
 
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, w, h);
+      ctx.clearRect(0, 0, size, size);
 
-      const cx = w / 2;
-      const cy = h * 0.58;
-      const ala = Math.min(185, w * 0.34);
-
-      ctx.save();
-
-      ctx.strokeStyle = "rgba(158, 107, 36, 0.45)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(cx - ala - 28, cy - 2);
-      ctx.lineTo(cx - 32, cy - 2);
-      ctx.moveTo(cx - ala - 12, cy + 3);
-      ctx.lineTo(cx - 32, cy + 3);
-
-      ctx.moveTo(cx + 32, cy - 2);
-      ctx.lineTo(cx + ala + 28, cy - 2);
-      ctx.moveTo(cx + 32, cy + 3);
-      ctx.lineTo(cx + ala + 12, cy + 3);
-      ctx.stroke();
-
-      const rombo = (x, y, r) => {
-        ctx.beginPath();
-        ctx.moveTo(x, y - r);
-        ctx.lineTo(x + r, y);
-        ctx.lineTo(x, y + r);
-        ctx.lineTo(x - r, y);
-        ctx.closePath();
-        ctx.fillStyle = "rgba(158, 107, 36, 0.65)";
-        ctx.fill();
-      };
-      rombo(cx - ala - 34, cy, 3);
-      rombo(cx + ala + 34, cy, 3);
-
-      ctx.strokeStyle = "rgba(31, 71, 58, 0.35)";
-      ctx.lineWidth = 1.2;
-      ctx.lineCap = "round";
-      [-8, 0, 8].forEach((offsetX, i) => {
-        ctx.beginPath();
-        const baseX = cx + offsetX;
-        const baseY = cy - 17;
-        ctx.moveTo(baseX, baseY);
-        ctx.bezierCurveTo(
-          baseX - 4,
-          baseY - 5,
-          baseX + 4,
-          baseY - 9,
-          baseX,
-          baseY - 14 - (i === 1 ? 2 : 0)
-        );
-        ctx.stroke();
-      });
+      const cx = size / 2;
+      const cy = size / 2;
+      const S = size / 500;
 
       ctx.save();
       ctx.translate(cx, cy);
-      ctx.rotate(-0.18);
+      ctx.scale(S, S);
 
-      ctx.fillStyle = "rgba(158, 107, 36, 0.16)";
-      ctx.strokeStyle = "rgba(31, 71, 58, 0.8)";
-      ctx.lineWidth = 1.5;
+      // Fondo blanco circular del emblema
       ctx.beginPath();
-      ctx.ellipse(0, 0, 18, 9.5, 0, 0, Math.PI * 2);
+      ctx.arc(0, 0, 236, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffffff";
       ctx.fill();
+
+      // Doble anillo exterior e interior
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = "#141110";
+      ctx.beginPath();
+      ctx.arc(0, 0, 232, 0, Math.PI * 2);
       ctx.stroke();
 
-      ctx.strokeStyle = "rgba(158, 107, 36, 0.88)";
-      ctx.lineWidth = 1.3;
-      [-7, 0, 7].forEach((dx) => {
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.arc(0, 0, 198, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Funciones auxiliares para ilustraciones de pan y espigas
+      function drawWheat(x, y, angle, scale = 1) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.scale(scale, scale);
+
+        ctx.strokeStyle = "#8a5a19";
+        ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.moveTo(dx - 2, -5);
-        ctx.quadraticCurveTo(dx + 1, 0, dx - 2, 5);
+        ctx.moveTo(0, 24);
+        ctx.lineTo(0, -28);
         ctx.stroke();
+
+        ctx.fillStyle = "#c88a32";
+        ctx.strokeStyle = "#5c3914";
+        ctx.lineWidth = 1;
+        for (let i = -18; i <= 10; i += 8) {
+          ctx.beginPath();
+          ctx.ellipse(-5, i, 3.2, 6.2, -0.45, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.ellipse(5, i, 3.2, 6.2, 0.45, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.ellipse(0, -25, 2.8, 6.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function drawRoundBread(x, y, r, angle = 0) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+
+        const grad = ctx.createRadialGradient(-r * 0.25, -r * 0.25, r * 0.1, 0, 0, r);
+        grad.addColorStop(0, "#f2c17d");
+        grad.addColorStop(0.65, "#cf8438");
+        grad.addColorStop(1, "#8c4a16");
+
+        ctx.fillStyle = grad;
+        ctx.strokeStyle = "#2b170b";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Cortes superiores del pan campesino
+        ctx.fillStyle = "#f7d9a6";
+        ctx.strokeStyle = "#6e3810";
+        ctx.lineWidth = 1.4;
+        [-0.35, 0.35].forEach((rot) => {
+          ctx.save();
+          ctx.rotate(rot);
+          ctx.beginPath();
+          ctx.ellipse(0, -r * 0.15, r * 0.45, r * 0.13, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        ctx.restore();
+      }
+
+      function drawCroissant(x, y, angle = 0, scale = 1) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.scale(scale, scale);
+
+        const segs = [
+          { cx: -24, cy: 8, rx: 11, ry: 8, rot: -0.7 },
+          { cx: -13, cy: -1, rx: 14, ry: 11, rot: -0.35 },
+          { cx: 0, cy: -4, rx: 16, ry: 13, rot: 0 },
+          { cx: 13, cy: -1, rx: 14, ry: 11, rot: 0.35 },
+          { cx: 24, cy: 8, rx: 11, ry: 8, rot: 0.7 }
+        ];
+
+        segs.forEach((s) => {
+          ctx.save();
+          ctx.translate(s.cx, s.cy);
+          ctx.rotate(s.rot);
+          const g = ctx.createLinearGradient(0, -s.ry, 0, s.ry);
+          g.addColorStop(0, "#f5be6c");
+          g.addColorStop(0.55, "#d47c28");
+          g.addColorStop(1, "#854110");
+          ctx.fillStyle = g;
+          ctx.strokeStyle = "#2b170b";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, s.rx, s.ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        ctx.restore();
+      }
+
+      function drawBraidBread(x, y, angle = 0, scale = 1) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.scale(scale, scale);
+
+        for (let i = -2; i <= 2; i++) {
+          ctx.save();
+          ctx.translate(i * 13, (i % 2 === 0 ? -3 : 3));
+          ctx.rotate(i % 2 === 0 ? 0.55 : -0.55);
+          const g = ctx.createRadialGradient(-3, -3, 2, 0, 0, 16);
+          g.addColorStop(0, "#f5c478");
+          g.addColorStop(1, "#a6591c");
+          ctx.fillStyle = g;
+          ctx.strokeStyle = "#2b170b";
+          ctx.lineWidth = 2.1;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 15, 9, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      function drawSlicedLoaf(x, y, angle = 0) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+
+        // Cuerpo principal del pan tajado
+        const g = ctx.createLinearGradient(-25, -25, 25, 25);
+        g.addColorStop(0, "#f3bd6b");
+        g.addColorStop(1, "#a85a1c");
+        ctx.fillStyle = g;
+        ctx.strokeStyle = "#2b170b";
+        ctx.lineWidth = 2.3;
+        ctx.beginPath();
+        ctx.roundRect(-34, -22, 46, 38, 12);
+        ctx.fill();
+        ctx.stroke();
+
+        // Rebanadas frontales
+        for (let i = 0; i < 4; i++) {
+          const ox = -4 + i * 9;
+          const oy = -10 + i * 7;
+          ctx.fillStyle = "#fce7be";
+          ctx.strokeStyle = "#7a3f12";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(ox, oy, 34, 26, 7);
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+
+      function drawVerticalSlices(x, y) {
+        ctx.save();
+        ctx.translate(x, y);
+        // Tope
+        ctx.fillStyle = "#d98634";
+        ctx.strokeStyle = "#2b170b";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.ellipse(0, -28, 22, 13, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Rebanadas apiladas
+        for (let i = 0; i < 6; i++) {
+          const yy = -16 + i * 9;
+          ctx.fillStyle = "#fbe5bc";
+          ctx.strokeStyle = "#7a3f12";
+          ctx.lineWidth = 1.9;
+          ctx.beginPath();
+          ctx.roundRect(-20, yy, 40, 8, 4);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Espigas alrededor del aro
+      drawWheat(-95, -195, -0.95, 0.78);
+      drawWheat(25, -218, 0.9, 0.72);
+      drawWheat(-175, -125, -0.55, 0.75);
+      drawWheat(-208, -48, -0.25, 0.8);
+      drawWheat(198, -55, 0.25, 0.8);
+      drawWheat(216, -42, 0.38, 0.75);
+      drawWheat(198, 45, 2.75, 0.75);
+      drawWheat(218, 56, 2.55, 0.78);
+      drawWheat(-190, 115, -2.45, 0.82);
+      drawWheat(-168, 122, -2.85, 0.75);
+      drawWheat(105, 182, 0.95, 0.82);
+
+      // Panes alrededor del borde circular
+      drawCroissant(-32, -206, -0.06, 1.05);
+      drawRoundBread(78, -196, 33, 0.2);
+      drawRoundBread(-135, -158, 29, -0.35);
+      drawRoundBread(-192, -92, 29, -0.5);
+      drawSlicedLoaf(165, -135, 0.52);
+      drawVerticalSlices(-218, 22);
+      drawRoundBread(212, 0, 23, 0.15);
+      drawRoundBread(-156, 148, 24, -0.3);
+      drawBraidBread(-68, 198, 0.22, 1.05);
+      drawCroissant(52, 202, -0.05, 1.02);
+      drawBraidBread(165, 146, -0.78, 1.02);
+
+      // Gorro de chef con bandera italiana
+      ctx.save();
+      ctx.translate(102, -74);
+      ctx.rotate(-0.08);
+
+      ctx.beginPath();
+      ctx.moveTo(-34, 24);
+      ctx.lineTo(-36, 4);
+      ctx.bezierCurveTo(-58, 4, -60, -26, -34, -28);
+      ctx.bezierCurveTo(-24, -44, 6, -48, 24, -38);
+      ctx.bezierCurveTo(50, -38, 56, -8, 36, 6);
+      ctx.lineTo(34, 24);
+      ctx.closePath();
+
+      ctx.save();
+      ctx.clip();
+      // Verde
+      ctx.fillStyle = "#008d46";
+      ctx.fillRect(-62, -52, 42, 82);
+      // Blanco
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(-20, -52, 36, 82);
+      // Rojo
+      ctx.fillStyle = "#d2232a";
+      ctx.fillRect(16, -52, 46, 82);
+
+      // Sombra sutil en la banda del gorro
+      ctx.fillStyle = "rgba(0, 0, 0, 0.12)";
+      ctx.fillRect(-42, 8, 84, 18);
+      ctx.restore();
+
+      ctx.lineWidth = 2.6;
+      ctx.strokeStyle = "#181412";
+      ctx.stroke();
+
+      // Líneas de la banda del gorro
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(-35, 8);
+      ctx.quadraticCurveTo(0, 2, 35, 8);
+      ctx.moveTo(-34, 15);
+      ctx.quadraticCurveTo(0, 9, 34, 15);
+      ctx.stroke();
+      ctx.restore();
+
+      // Texto "PANADERÍA" con N invertida estilizada
+      ctx.fillStyle = "#48261a";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+      ctx.font = "700 46px 'Trebuchet MS', 'Arial Narrow', sans-serif";
+
+      const letrasTop = [
+        { ch: "P", x: -130, flip: false },
+        { ch: "A", x: -103, flip: false },
+        { ch: "N", x: -73, flip: true },
+        { ch: "A", x: -43, flip: false },
+        { ch: "D", x: -13, flip: false },
+        { ch: "E", x: 14, flip: false },
+        { ch: "R", x: 40, flip: false },
+        { ch: "Í", x: 60, flip: false },
+        { ch: "A", x: 80, flip: false }
+      ];
+
+      letrasTop.forEach((l) => {
+        ctx.save();
+        ctx.translate(l.x, -40);
+        if (l.flip) ctx.scale(-1, 1);
+        ctx.fillText(l.ch, 0, 0);
+        ctx.restore();
       });
 
+      // Texto principal "CANTUCCI" con N invertida estilizada y espiga sobre la I
+      ctx.fillStyle = "#432217";
+      ctx.font = "700 96px 'Trebuchet MS', 'Arial Narrow', sans-serif";
+      const letrasMain = [
+        { ch: "C", x: -168, flip: false },
+        { ch: "A", x: -116, flip: false },
+        { ch: "N", x: -60, flip: true },
+        { ch: "T", x: -8, flip: false },
+        { ch: "U", x: 42, flip: false },
+        { ch: "C", x: 96, flip: false },
+        { ch: "C", x: 144, flip: false }
+      ];
+
+      letrasMain.forEach((l) => {
+        ctx.save();
+        ctx.translate(l.x, 58);
+        ctx.scale(0.84, 1.18);
+        if (l.flip) ctx.scale(-1, 1);
+        ctx.fillText(l.ch, 0, 0);
+        ctx.restore();
+      });
+
+      // Tronco de la letra I y espiga en lugar del punto
+      ctx.fillStyle = "#432217";
+      ctx.beginPath();
+      ctx.roundRect(168, -4, 12, 62, 3);
+      ctx.fill();
+
+      // Espiga estilizada marrón sobre la I
+      ctx.save();
+      ctx.translate(174, -34);
+      ctx.fillStyle = "#432217";
+      for (let k = -16; k <= 12; k += 9) {
+        ctx.beginPath();
+        ctx.ellipse(-4.5, k, 3.2, 6, -0.45, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(4.5, k, 3.2, 6, 0.45, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.ellipse(0, -24, 2.8, 6.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#432217";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(-6, -24);
+      ctx.lineTo(-6, -46);
+      ctx.moveTo(0, -30);
+      ctx.lineTo(0, -52);
+      ctx.moveTo(6, -24);
+      ctx.lineTo(6, -46);
+      ctx.stroke();
       ctx.restore();
+
+      // Barra tricolor verde - blanco - rojo
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(-212, 70, 424, 22, 11);
+      ctx.save();
+      ctx.clip();
+      ctx.fillStyle = "#008d46";
+      ctx.fillRect(-214, 68, 142, 26);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(-72, 68, 144, 26);
+      ctx.fillStyle = "#d2232a";
+      ctx.fillRect(72, 68, 142, 26);
+      ctx.restore();
+
+      ctx.lineWidth = 3.2;
+      ctx.strokeStyle = "#141110";
+      ctx.stroke();
+      ctx.restore();
+
+      // Lema inferior "delicias al horno"
+      ctx.fillStyle = "#432217";
+      ctx.font = "700 38px 'Trebuchet MS', 'Arial Narrow', sans-serif";
+      ctx.fillText("delicias al horno", -6, 132);
+
       ctx.restore();
     }
 
@@ -690,7 +978,7 @@
     function refrescarCanvas() {
       if (!ultimoMenu) return;
       dibujarEsquinasMarco(document.getElementById("canvasEsquinas"));
-      dibujarEmblemaPanaderia(document.getElementById("emblemaCafe"));
+      dibujarLogoCantucci(document.getElementById("logoCantucci"));
       dibujarDivisores();
     }
 
@@ -700,17 +988,17 @@
       const limpio = String(texto || "")
         .toLowerCase()
         .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[̀-ͯ]/g, "")
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-|-$/g, "");
       return limpio || `seccion-${index + 1}`;
     }
 
-    function construirUrlWhatsapp(contacto, mensajePersonalizado) {
+    function construirUrlWhatsapp(contacto) {
       const telefonoLimpio = sanitizarTelefono(contacto?.whatsappNumero || contacto?.telefono || "");
       if (!telefonoLimpio) return "";
       const texto = String(
-        mensajePersonalizado || contacto?.mensajeWhatsapp || "Hola, quisiera hacer un pedido."
+        contacto?.mensajeWhatsapp || "Hola Panadería Cantucci, quisiera hacer un pedido."
       ).trim();
       return `https://wa.me/${telefonoLimpio}?text=${encodeURIComponent(texto)}`;
     }
@@ -748,7 +1036,7 @@
           </nav>`
         : "";
 
-      let contadorGlobal = 0;
+      let numeroConsecutivo = 0;
 
       const seccionesHtml = categorias
         .map((cat, index) => {
@@ -762,11 +1050,8 @@
 
           const platosHtml = items
             .map((item) => {
-              contadorGlobal += 1;
-              const codigoRaw = item.codigo
-                ? String(item.codigo).trim()
-                : String(contadorGlobal).padStart(2, "0");
-              const codigo = escaparTexto(codigoRaw);
+              numeroConsecutivo += 1;
+              const numeroStr = String(numeroConsecutivo);
               const nombre = escaparTexto(item.nombre || "");
               const precio = item.precio
                 ? `<span class="plato-precio">${escaparTexto(item.precio)}</span>`
@@ -776,26 +1061,16 @@
                 ? `<span class="plato-etiqueta">${escaparTexto(presentacion)}</span>`
                 : "";
 
-              const msgItem = `Hola ${data.negocio || "Panadería Cantucci"}, quiero pedir el producto #${codigoRaw} - ${item.nombre || ""}${presentacion ? ` (${presentacion})` : ""}${item.precio ? ` · ${item.precio}` : ""}.`;
-              const urlItemWhatsapp = construirUrlWhatsapp(contacto, msgItem);
-
-              const botonPedirItem = urlItemWhatsapp
-                ? `<a class="btn-pedir-item" href="${escaparTexto(urlItemWhatsapp)}" target="_blank" rel="noopener noreferrer" aria-label="Pedir #${codigo} ${nombre} por WhatsApp">Pedir #${codigo} ↗</a>`
-                : "";
-
               return `
                 <article class="plato">
                   <div class="plato-linea">
                     <div class="plato-titulo-grupo">
-                      <span class="plato-codigo">#${codigo}</span>
+                      <span class="plato-numero">${numeroStr}.</span>
                       <span class="plato-nombre">${nombre}</span>
                     </div>
                     ${precio}
                   </div>
-                  <div class="plato-detalle-extra">
-                    <div class="plato-tags">${etiqueta}</div>
-                    ${botonPedirItem}
-                  </div>
+                  ${etiqueta ? `<div class="plato-detalle-extra">${etiqueta}</div>` : ""}
                 </article>
               `;
             })
@@ -854,7 +1129,7 @@
       app.innerHTML = `
         <header class="encabezado">
           <div class="sello-marca">Catálogo Mayorista · ToqueFácil</div>
-          <canvas class="canvas-emblema" id="emblemaCafe" aria-hidden="true"></canvas>
+          <canvas class="canvas-logo" id="logoCantucci" role="img" aria-label="Logo Panadería Cantucci"></canvas>
           <h1>${negocio}</h1>
           ${subtitulo ? `<p class="subtitulo">${subtitulo}</p>` : ""}
           ${metaItems.length ? `<div class="barra-meta">${metaItems.join("")}</div>` : ""}
@@ -871,17 +1146,21 @@
     }
 
     async function cargarMenu() {
-      try {
-        const respuesta = await fetch("./menu.json", { cache: "no-store" });
-        if (!respuesta.ok) {
-          throw new Error(`HTTP ${respuesta.status}`);
+      const archivosJson = ["./menu.json", "./menu-v2.json"];
+      for (const archivo of archivosJson) {
+        try {
+          const respuesta = await fetch(archivo, { cache: "no-store" });
+          if (respuesta.ok) {
+            const menuData = await respuesta.json();
+            renderizarCarta(menuData);
+            return;
+          }
+        } catch (e) {
+          // Intentar siguiente ruta
         }
-        const menuData = await respuesta.json();
-        renderizarCarta(menuData);
-      } catch (error) {
-        document.getElementById("estado").textContent =
-          "No se pudo cargar menu.json. Abre la página desde un servidor web (GitHub Pages o Live Server) junto al archivo menu.json.";
       }
+      document.getElementById("estado").textContent =
+        "No se pudo cargar menu.json. Asegúrate de publicar index.html junto con menu.json.";
     }
 
     cargarMenu();
