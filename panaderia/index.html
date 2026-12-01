@@ -1128,7 +1128,7 @@
     }
 
     async function cargarMenu() {
-      const archivosJson = ["./menu.json"];
+      const archivosJson = ["./menu.json", "./menu-v2.json"];
       for (const archivo of archivosJson) {
         try {
           const respuesta = await fetch(archivo, { cache: "no-store" });
