@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -516,13 +515,15 @@
       const ctx = canvas.getContext("2d");
       const rect = canvas.getBoundingClientRect();
       const size = Math.max(200, Math.round(rect.width || 280));
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
 
       canvas.width = Math.round(size * dpr);
       canvas.height = Math.round(size * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
       ctx.clearRect(0, 0, size, size);
 
       const scale = size / 500;
@@ -536,7 +537,7 @@
       ctx.fill();
 
       ctx.lineWidth = 5;
-      ctx.strokeStyle = "#12100f";
+      ctx.strokeStyle = "#111111";
       ctx.beginPath();
       ctx.arc(0, 0, 233, 0, Math.PI * 2);
       ctx.stroke();
@@ -552,15 +553,15 @@
         ctx.rotate(angle);
         ctx.scale(sc, sc);
 
-        ctx.strokeStyle = "#7c4e14";
-        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = "#111111";
+        ctx.fillStyle = "#ffffff";
+        ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(0, 26);
         ctx.lineTo(0, -30);
         ctx.stroke();
 
-        ctx.strokeStyle = "#8a5a19";
-        ctx.lineWidth = 1.1;
+        ctx.lineWidth = 1.5;
         [-8, -4, 0, 4, 8].forEach((bx, idx) => {
           ctx.beginPath();
           ctx.moveTo(bx, -24);
@@ -568,9 +569,7 @@
           ctx.stroke();
         });
 
-        ctx.fillStyle = "#ca8c32";
-        ctx.strokeStyle = "#4d2e0f";
-        ctx.lineWidth = 1.1;
+        ctx.lineWidth = 1.8;
         for (let i = -18; i <= 10; i += 8) {
           ctx.beginPath();
           ctx.ellipse(-5.2, i, 3.4, 6.4, -0.45, 0, Math.PI * 2);
@@ -595,22 +594,15 @@
         ctx.translate(x, y);
         ctx.rotate(angle);
 
-        const grad = ctx.createRadialGradient(-r * 0.25, -r * 0.25, r * 0.1, 0, 0, r);
-        grad.addColorStop(0, "#f5c782");
-        grad.addColorStop(0.65, "#cf8336");
-        grad.addColorStop(1, "#874512");
-
-        ctx.fillStyle = grad;
-        ctx.strokeStyle = "#241208";
-        ctx.lineWidth = 2.4;
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#111111";
+        ctx.lineWidth = 2.6;
         ctx.beginPath();
         ctx.arc(0, 0, r, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = "#f9dfb0";
-        ctx.strokeStyle = "#68330d";
-        ctx.lineWidth = 1.4;
+        ctx.lineWidth = 1.8;
         [-0.36, 0.36].forEach((rot) => {
           ctx.save();
           ctx.rotate(rot);
@@ -638,17 +630,13 @@
           { cx: 25, cy: 9, rx: 11, ry: 8, rot: 0.72 }
         ];
 
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#111111";
+        ctx.lineWidth = 2.4;
         segs.forEach((s) => {
           ctx.save();
           ctx.translate(s.cx, s.cy);
           ctx.rotate(s.rot);
-          const g = ctx.createLinearGradient(0, -s.ry, 0, s.ry);
-          g.addColorStop(0, "#f7c270");
-          g.addColorStop(0.55, "#d47c26");
-          g.addColorStop(1, "#823e0e");
-          ctx.fillStyle = g;
-          ctx.strokeStyle = "#241208";
-          ctx.lineWidth = 2.2;
           ctx.beginPath();
           ctx.ellipse(0, 0, s.rx, s.ry, 0, 0, Math.PI * 2);
           ctx.fill();
@@ -665,16 +653,13 @@
         ctx.rotate(angle);
         ctx.scale(sc, sc);
 
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#111111";
+        ctx.lineWidth = 2.3;
         for (let i = -2; i <= 2; i++) {
           ctx.save();
           ctx.translate(i * 13, i % 2 === 0 ? -3 : 3);
           ctx.rotate(i % 2 === 0 ? 0.55 : -0.55);
-          const g = ctx.createRadialGradient(-3, -3, 2, 0, 0, 16);
-          g.addColorStop(0, "#f7c77c");
-          g.addColorStop(1, "#a35518");
-          ctx.fillStyle = g;
-          ctx.strokeStyle = "#241208";
-          ctx.lineWidth = 2.1;
           ctx.beginPath();
           ctx.ellipse(0, 0, 15, 9, 0, 0, Math.PI * 2);
           ctx.fill();
@@ -689,23 +674,18 @@
         ctx.translate(x, y);
         ctx.rotate(angle);
 
-        const g = ctx.createLinearGradient(-25, -25, 25, 25);
-        g.addColorStop(0, "#f5c06e");
-        g.addColorStop(1, "#a65719");
-        ctx.fillStyle = g;
-        ctx.strokeStyle = "#241208";
-        ctx.lineWidth = 2.3;
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#111111";
+        ctx.lineWidth = 2.4;
         ctx.beginPath();
         ctx.roundRect(-34, -22, 46, 38, 12);
         ctx.fill();
         ctx.stroke();
 
+        ctx.lineWidth = 2;
         for (let i = 0; i < 4; i++) {
           const ox = -4 + i * 9;
           const oy = -10 + i * 7;
-          ctx.fillStyle = "#fde9c2";
-          ctx.strokeStyle = "#753b10";
-          ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.roundRect(ox, oy, 34, 26, 7);
           ctx.fill();
@@ -719,19 +699,17 @@
         ctx.save();
         ctx.translate(x, y);
 
-        ctx.fillStyle = "#d98634";
-        ctx.strokeStyle = "#241208";
-        ctx.lineWidth = 2.2;
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#111111";
+        ctx.lineWidth = 2.4;
         ctx.beginPath();
         ctx.ellipse(0, -28, 22, 13, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
 
+        ctx.lineWidth = 2;
         for (let i = 0; i < 6; i++) {
           const yy = -16 + i * 9;
-          ctx.fillStyle = "#fbe5bc";
-          ctx.strokeStyle = "#753b10";
-          ctx.lineWidth = 1.9;
           ctx.beginPath();
           ctx.roundRect(-20, yy, 40, 8, 4);
           ctx.fill();
@@ -777,23 +755,13 @@
       ctx.lineTo(34, 24);
       ctx.closePath();
 
-      ctx.save();
-      ctx.clip();
-      ctx.fillStyle = "#008d46";
-      ctx.fillRect(-62, -52, 42, 82);
       ctx.fillStyle = "#ffffff";
-      ctx.fillRect(-20, -52, 36, 82);
-      ctx.fillStyle = "#d2232a";
-      ctx.fillRect(16, -52, 46, 82);
-      ctx.fillStyle = "rgba(0, 0, 0, 0.12)";
-      ctx.fillRect(-42, 8, 84, 18);
-      ctx.restore();
-
-      ctx.lineWidth = 2.6;
-      ctx.strokeStyle = "#181412";
+      ctx.fill();
+      ctx.lineWidth = 2.8;
+      ctx.strokeStyle = "#111111";
       ctx.stroke();
 
-      ctx.lineWidth = 1.8;
+      ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(-35, 8);
       ctx.quadraticCurveTo(0, 2, 35, 8);
@@ -802,7 +770,7 @@
       ctx.stroke();
       ctx.restore();
 
-      ctx.fillStyle = "#48261a";
+      ctx.fillStyle = "#111111";
       ctx.textAlign = "center";
       ctx.textBaseline = "alphabetic";
       ctx.font = "700 46px 'Trebuchet MS', 'Arial Narrow', sans-serif";
@@ -827,7 +795,6 @@
         ctx.restore();
       });
 
-      ctx.fillStyle = "#432217";
       ctx.font = "700 96px 'Trebuchet MS', 'Arial Narrow', sans-serif";
       const letrasMain = [
         { ch: "C", x: -168, flip: false },
@@ -848,14 +815,12 @@
         ctx.restore();
       });
 
-      ctx.fillStyle = "#432217";
       ctx.beginPath();
       ctx.roundRect(168, -4, 12, 62, 3);
       ctx.fill();
 
       ctx.save();
       ctx.translate(174, -34);
-      ctx.fillStyle = "#432217";
       for (let k = -16; k <= 12; k += 9) {
         ctx.beginPath();
         ctx.ellipse(-4.5, k, 3.2, 6, -0.45, 0, Math.PI * 2);
@@ -867,8 +832,8 @@
       ctx.beginPath();
       ctx.ellipse(0, -24, 2.8, 6.5, 0, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = "#432217";
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = "#111111";
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
       ctx.moveTo(-6, -24);
       ctx.lineTo(-6, -46);
@@ -882,28 +847,23 @@
       ctx.save();
       ctx.beginPath();
       ctx.roundRect(-212, 70, 424, 22, 11);
-      ctx.save();
-      ctx.clip();
-      ctx.fillStyle = "#008d46";
-      ctx.fillRect(-214, 68, 142, 26);
       ctx.fillStyle = "#ffffff";
-      ctx.fillRect(-72, 68, 144, 26);
-      ctx.fillStyle = "#d2232a";
-      ctx.fillRect(72, 68, 142, 26);
-      ctx.restore();
-
+      ctx.fill();
       ctx.lineWidth = 3.2;
-      ctx.strokeStyle = "#141110";
+      ctx.strokeStyle = "#111111";
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-198, 81);
+      ctx.lineTo(198, 81);
+      ctx.lineWidth = 1.5;
       ctx.stroke();
       ctx.restore();
 
-      ctx.fillStyle = "#432217";
       ctx.font = "700 38px 'Trebuchet MS', 'Arial Narrow', sans-serif";
       ctx.fillText("delicias al horno", -6, 132);
 
       ctx.restore();
     }
-
     function dibujarDivisores() {
       const canvases = document.querySelectorAll("canvas.divisor-canvas");
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -975,7 +935,7 @@
       const limpio = String(texto || "")
         .toLowerCase()
         .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[̀-ͯ]/g, "")
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-|-$/g, "");
       return limpio || `seccion-${index + 1}`;
@@ -1150,4 +1110,3 @@
   </script>
 </body>
 </html>
-
